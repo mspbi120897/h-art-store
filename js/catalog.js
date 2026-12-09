@@ -350,7 +350,7 @@ window.HART = {
     {
      "id": "desk_calendar",
      "name": "Desk Calendar",
-     "price": 99,
+     "price": 299,
      "image": "img/calendars.svg",
      "sub": "Calendars",
      "note": "6 × 4 inches · Includes a wooden stand"
@@ -407,7 +407,7 @@ window.HART = {
   {
    "id": "desk_calendar",
    "name": "Desk Calendar",
-   "price": 99,
+   "price": 299,
    "image": "img/calendars.svg",
    "sub": "Calendars",
    "link": "category.html?c=stationery&sub=Calendars",
@@ -522,6 +522,15 @@ window.HART.extra = [{"id": "gifts", "name": "Gifts", "desc": "Thoughtful hand-p
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') document.querySelectorAll('.dd-btn[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); b.focus(); });
   });
+  // Keep prices in saved carts up to date when a price changes here
+  if (typeof cart !== 'undefined') {
+    var changed = false;
+    cart.items.forEach(function (it) {
+      var p = HART.find(it.id);
+      if (p && !p.soon && (p.price !== it.price || p.name !== it.name)) { it.price = p.price; it.name = p.name; changed = true; }
+    });
+    if (changed) cart.saveCart();
+  }
   window.addEventListener('cartUpdated', function () { HART.updateCartCount(); });
   document.addEventListener('DOMContentLoaded', HART.updateCartCount);
 })();
