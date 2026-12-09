@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browse original paintings, collections, art stationery, prints and gifts from H Art Store.">
+<title>Shop — H Art Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">H Art Store<span class="logo-by">by Harshita Kumrawat</span></a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" data-current="true">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
+      <a href="index.html#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html" class="nav-cart">Cart (<span data-cart-count>0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap collection">
+  <nav class="crumb" aria-label="Breadcrumb" style="padding-top: 28px">
+    <a href="index.html">Home</a><span aria-hidden="true">›</span><a href="shop.html" id="crumb-parent">Shop</a><span aria-hidden="true">›</span><span id="crumb-name" style="color: var(--ink)"></span>
+  </nav>
+
+  <div class="coll-head">
+    <div>
+      <h1 id="title"></h1>
+      <p id="desc"></p>
+    </div>
+    <div class="coll-tools">
+      <label>Browse by
+        <select id="browse"></select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="az">Alphabetically, A–Z</option>
+          <option value="za">Alphabetically, Z–A</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="coll-grid" id="grid" aria-live="polite"></div>
+  <nav class="pager" id="pager" aria-label="Pages"></nav>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col"><span class="brand">H Art Store</span><span>Original paintings by Harshita Kumrawat, hand-painted in India.</span>
+        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
+      <div class="col"><strong>Shop</strong><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div>
+      <div class="col"><strong>Your order</strong><a href="cart.html">Cart</a><a href="wishlist.html">Wishlist</a><a href="checkout.html">Checkout</a></div>
+      <div class="col"><strong>Shipping &amp; returns</strong><span class="small">Every order is packed carefully by hand before it ships.</span><span class="small">Each original is one of a kind. If anything arrives damaged, message me with a photo and I'll help sort it out.</span></div>
+    </div>
+    <div class="bottom">© 2026 H Art Store. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/sold.js"></script>
+<script src="js/catalog.js"></script>
+<script>
+(function () {
+  var E = HART.esc, PER_PAGE = 24;
+  var q = new URLSearchParams(location.search);
+  var cat = HART.categories.concat(HART.extra || []).filter(function (c) { return c.id === q.get('c'); })[0] || HART.categories[0];
+  var state = { sub: q.get('sub') || '', sort: q.get('sort') || 'featured', page: Math.max(1, +q.get('page') || 1) };
+
+  document.title = cat.name + ' — H Art Store';
+  document.getElementById('crumb-name').textContent = cat.name;
+  document.getElementById('title').textContent = cat.name;
+  document.getElementById('desc').textContent = cat.desc;
+  if (cat.id === 'gifts') { var bs = document.querySelectorAll('.dd-btn'); bs[0].removeAttribute('data-current'); bs[1].setAttribute('data-current', 'true'); }
+
+  var browse = document.getElementById('browse'), sort = document.getElementById('sort');
+  browse.innerHTML = '<option value="">All</option>' + cat.subs.map(function (s) {
+    return '<option value="' + E(s) + '">' + E(s) + (cat.soon.indexOf(s) > -1 ? ' (coming soon)' : '') + '</option>';
+  }).join('');
+  if (cat.subs.indexOf(state.sub) === -1) state.sub = '';
+  browse.value = state.sub; sort.value = state.sort;
+
+  function list() {
+    var items = cat.items.slice();
+    if (state.sub) items = items.filter(function (p) { return p.sub === state.sub; });
+    var s = state.sort;
+    if (s === 'az') items.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    if (s === 'za') items.sort(function (a, b) { return b.name.localeCompare(a.name); });
+    if (s === 'low') items.sort(function (a, b) { return a.price - b.price; });
+    if (s === 'high') items.sort(function (a, b) { return b.price - a.price; });
+    return items;
+  }
+
+  function render() {
+    var items = list(), pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+    if (state.page > pages) state.page = pages;
+    var shown = items.slice((state.page - 1) * PER_PAGE, state.page * PER_PAGE);
+    var grid = document.getElementById('grid');
+    if (!shown.length) {
+      var soonList = state.sub ? [state.sub] : cat.soon;
+      grid.innerHTML = '<div class="coll-empty"><strong>' + E(soonList.join(', ')) + '</strong><p>Coming soon. New pieces are on the way.</p><a class="btn" href="shop.html">Browse the shop</a></div>';
+    } else {
+      grid.innerHTML = shown.map(function (p) {
+        var href = p.link || '#';
+        return '<article class="coll-card">' +
+          '<a class="coll-img' + (p.photos && p.photos[1] ? ' has-alt' : '') + '" href="' + href + '"><img src="' + HART.img(p.image, 600) + '" alt="' + E(p.name) + '" loading="lazy">' + HART.soldTag(p) + (p.photos && p.photos[1] ? '<img class="alt" src="' + p.photos[1] + '" alt="" loading="lazy">' : '') + '</a>' +
+          '<h2><a href="' + href + '">' + E(p.name) + '</a></h2>' +
+          (cat.id === 'stationery' && p.note ? '<p class="coll-note" style="margin:2px 0 4px;font-size:14px;color:var(--ink);opacity:.8">' + E(p.note) + '</p>' : '') +
+          '<p class="coll-price' + (p.sold ? ' sold' : '') + '"><span class="visually-hidden">Price </span>' + HART.rupees(p.price) + '</p>' +
+          HART.buyBtn(p, 'coll-add') +
+        '</article>';
+      }).join('');
+    }
+    var pager = document.getElementById('pager'), h = '';
+    if (pages > 1) {
+      h += '<button type="button" data-page="' + (state.page - 1) + '" aria-label="Previous page"' + (state.page === 1 ? ' disabled' : '') + '>←</button>';
+      for (var i = 1; i <= pages; i++) h += '<button type="button" data-page="' + i + '"' + (i === state.page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+      h += '<button type="button" data-page="' + (state.page + 1) + '" aria-label="Next page"' + (state.page === pages ? ' disabled' : '') + '>→</button>';
+    }
+    pager.innerHTML = h;
+    // keep the address in sync so the page can be shared or bookmarked
+    var u = new URLSearchParams({ c: cat.id });
+    if (state.sub) u.set('sub', state.sub);
+    if (state.sort !== 'featured') u.set('sort', state.sort);
+    if (state.page > 1) u.set('page', state.page);
+    try { history.replaceState(null, '', '?' + u.toString()); } catch (e) {}
+  }
+
+  browse.addEventListener('change', function () { state.sub = browse.value; state.page = 1; render(); });
+  sort.addEventListener('change', function () { state.sort = sort.value; state.page = 1; render(); });
+  document.getElementById('pager').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-page]'); if (!b || b.disabled) return;
+    state.page = +b.getAttribute('data-page'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

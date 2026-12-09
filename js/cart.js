@@ -63,3 +63,24 @@ class Cart {
 
 // Export for use
 const cart = new Cart();
+
+// ---- Contact details ----
+// Fill in WhatsApp and email to show those buttons across the site.
+// whatsapp: country code + number, no + or spaces (for example 91XXXXXXXXXX)
+window.HART_CONTACT = {
+  instagram: 'harshitak_art',
+  whatsapp: '',
+  email: ''
+};
+(function () {
+  function fill() {
+    var C = window.HART_CONTACT;
+    document.querySelectorAll('[data-contact="whatsapp"]').forEach(function (a) {
+      if (C.whatsapp) { a.href = 'https://wa.me/' + C.whatsapp; a.hidden = false; }
+    });
+    document.querySelectorAll('[data-contact="email"]').forEach(function (a) {
+      if (C.email) { a.href = 'mailto:' + C.email; a.hidden = false; }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
+})();

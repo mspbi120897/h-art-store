@@ -1,393 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Checkout and Payment - H Art Store">
-    <title>Checkout - H Art Store</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Inter', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-        h1, h2 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 500;
-        }
-        h1 { font-size: 2rem; color: white; margin: 0; }
-        h2 { font-size: 1.5rem; color: #2c2c2c; margin-bottom: 1.5rem; }
-        .header {
-            background: linear-gradient(135deg, #d4c3b2, #c9b5a0);
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        .nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-            margin: 0;
-        }
-        .nav a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .checkout-wrapper {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 2rem;
-        }
-        .form-section {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-        }
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: #2c2c2c;
-        }
-        input, select {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-family: inherit;
-        }
-        input:focus, select:focus {
-            outline: none;
-            border-color: #c9b5a0;
-            box-shadow: 0 0 0 2px rgba(201, 181, 160, 0.1);
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-        }
-        .order-summary {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 100px;
-            height: fit-content;
-        }
-        .summary-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.8rem 0;
-            border-bottom: 1px solid #eee;
-        }
-        .summary-item.total {
-            font-size: 1.2rem;
-            font-weight: 600;
-            border-top: 2px solid #c9b5a0;
-            border-bottom: none;
-            padding-top: 1rem;
-            margin-top: 1rem;
-        }
-        .payment-methods {
-            margin-bottom: 2rem;
-        }
-        .payment-method {
-            display: flex;
-            align-items: center;
-            padding: 1rem;
-            border: 2px solid #ddd;
-            border-radius: 6px;
-            margin-bottom: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .payment-method:hover {
-            border-color: #c9b5a0;
-        }
-        .payment-method input {
-            width: auto;
-            margin-right: 1rem;
-        }
-        .payment-method.selected {
-            border-color: #c9b5a0;
-            background: #fdf9f7;
-        }
-        .pay-btn {
-            width: 100%;
-            padding: 1.2rem;
-            background: #c9b5a0;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
-        }
-        .pay-btn:hover {
-            background: #b8a290;
-        }
-        footer {
-            background: #a89584;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-        @media (max-width: 768px) {
-            .checkout-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .order-summary {
-                position: static;
-            }
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Place your order with H Art Store.">
+<title>Place your order — H Art Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-    <header class="header">
-        <nav class="nav">
-            <h1>H Art Store</h1>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="cart.html">Back to Cart</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <div class="container">
-        <div class="checkout-wrapper">
-            <div>
-                <!-- Shipping Information -->
-                <div class="form-section">
-                    <h2>Shipping Information</h2>
-                    <form id="checkoutForm">
-                        <div class="form-group">
-                            <label>Full Name *</label>
-                            <input type="text" id="fullName" required placeholder="Enter your full name">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label>Email Address *</label>
-                            <input type="email" id="email" required placeholder="your.email@example.com">
-                        </div>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">H Art Store<span class="logo-by">by Harshita Kumrawat</span></a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
+      <a href="index.html#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html" class="nav-cart">Cart (<span data-cart-count>0</span>)</a>
+    </nav>
+  </div>
+</header>
 
-                        <div class="form-group">
-                            <label>Phone Number *</label>
-                            <input type="tel" id="phone" required placeholder="10-digit mobile number">
-                        </div>
+<main class="wrap order-page">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="cart.html">Cart</a><span aria-hidden="true">›</span><span style="color: var(--ink)">Place your order</span></nav>
+  <h1>Place your order</h1>
+  <div id="order-root"></div>
+</main>
 
-                        <div class="form-group">
-                            <label>Address *</label>
-                            <input type="text" id="address" required placeholder="Street address">
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>City *</label>
-                                <input type="text" id="city" required placeholder="City">
-                            </div>
-                            <div class="form-group">
-                                <label>State *</label>
-                                <input type="text" id="state" required placeholder="State">
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label>Postal Code *</label>
-                                <input type="text" id="postalCode" required placeholder="Pin code">
-                            </div>
-                            <div class="form-group">
-                                <label>Country *</label>
-                                <input type="text" id="country" required placeholder="India" value="India">
-                            </div>
-                        </div>
-                    </form>
-                </div>
-
-                <!-- Payment Method Selection -->
-                <div class="form-section">
-                    <h2>Payment Method</h2>
-                    <div class="payment-methods">
-                        <label class="payment-method selected">
-                            <input type="radio" name="paymentMethod" value="razorpay" checked>
-                            <span><strong>Razorpay</strong> - Credit/Debit Card, UPI, Net Banking</span>
-                        </label>
-                        <label class="payment-method">
-                            <input type="radio" name="paymentMethod" value="stripe">
-                            <span><strong>Stripe</strong> - International Payments</span>
-                        </label>
-                    </div>
-                    
-                    <button class="pay-btn" onclick="processPayment()">Pay with Razorpay</button>
-                </div>
-            </div>
-
-            <!-- Order Summary Sidebar -->
-            <div class="order-summary">
-                <h2 style="margin-bottom: 1.5rem;">Order Summary</h2>
-                <div id="orderItems" style="max-height: 300px; overflow-y: auto; margin-bottom: 1rem;">
-                    <!-- Items will be loaded here -->
-                </div>
-
-                <div class="summary-item">
-                    <span>Subtotal:</span>
-                    <span id="subtotal">₹0</span>
-                </div>
-                <div class="summary-item">
-                    <span>Shipping:</span>
-                    <span>Free</span>
-                </div>
-                <div class="summary-item">
-                    <span>Tax (18%):</span>
-                    <span id="taxAmount">₹0</span>
-                </div>
-                <div class="summary-item total">
-                    <span>Total Amount:</span>
-                    <span id="totalAmount">₹0</span>
-                </div>
-            </div>
-        </div>
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col"><span class="brand">H Art Store</span><span>Original paintings by Harshita Kumrawat, hand-painted in India.</span>
+        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
+      <div class="col"><strong>Shop</strong><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div>
+      <div class="col"><strong>Your order</strong><a href="cart.html">Cart</a><a href="wishlist.html">Wishlist</a><a href="checkout.html">Checkout</a></div>
+      <div class="col"><strong>Shipping &amp; returns</strong><span class="small">Every order is packed carefully by hand before it ships.</span><span class="small">Each original is one of a kind. If anything arrives damaged, message me with a photo and I'll help sort it out.</span></div>
     </div>
+    <div class="bottom">© 2026 H Art Store. All rights reserved.</div>
+  </div>
+</footer>
 
-    <footer>
-        <p>&copy; 2025 H Art Store. All rights reserved.</p>
-    </footer>
+<script src="js/cart.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/sold.js"></script>
+<script src="js/catalog.js"></script>
+<script>
+(function () {
+  var E = HART.esc, root = document.getElementById('order-root'), C = window.HART_CONTACT || {};
+  var items = cart.getItems();
+  if (!items.length) {
+    root.innerHTML = '<div class="coll-empty"><strong>Your cart is empty</strong><p>Add something you love, then come back here to order it.</p><a class="btn" href="shop.html">Browse the shop</a></div>';
+    return;
+  }
 
-    <script src="js/cart.js"></script>
-    <script>
-        // Load order from previous page
-        const order = JSON.parse(localStorage.getItem('pendingOrder') || '{}');
+  var lines = items.map(function (it) {
+    return '<div><span>' + E(it.name) + (it.quantity > 1 ? ' × ' + it.quantity : '') + '</span><span>' + HART.rupees(it.price * it.quantity) + '</span></div>';
+  }).join('');
 
-        function loadOrderSummary() {
-            if (!order.items) {
-                document.querySelector('.container').innerHTML = '<p style="text-align: center; padding: 2rem;">No items in order. <a href="cart.html">Return to cart</a></p>';
-                return;
-            }
+  root.innerHTML =
+    '<div class="order-layout"><div>' +
+      '<section class="how"><h2>How ordering works</h2><ol>' +
+        '<li>Fill in your details below.</li>' +
+        '<li>Send me your order on ' + (C.whatsapp ? 'WhatsApp or Instagram' : 'Instagram') + '. Your order details are ready to paste.</li>' +
+        '<li>I\'ll reply to confirm availability and delivery, and share how to pay by UPI.</li>' +
+      '</ol></section>' +
+      '<form id="order-form" novalidate><div class="form-grid">' +
+        field('name', 'Full name', 'text', 'name', true) +
+        field('phone', 'Phone number', 'tel', 'tel', true) +
+        field('email', 'Email <span>(optional)</span>', 'email', 'email', false) +
+        field('pincode', 'PIN code', 'text', 'postal-code', true) +
+        '<div class="field full"><label for="f-address">Delivery address</label><textarea id="f-address" name="address" autocomplete="street-address" required></textarea><span class="err" id="e-address">Please add your delivery address.</span></div>' +
+        field('city', 'City and state', 'text', 'address-level2', true) +
+        '<div class="field full"><label for="f-note">Note for me <span>(optional)</span></label><textarea id="f-note" name="note" placeholder="A gift message, a date you need it by, or anything else"></textarea></div>' +
+      '</div><div class="btn-row" style="margin-top:22px"><button type="submit" class="btn">Prepare my order</button></div></form>' +
+      '<section class="send-box" id="send-box" aria-live="polite"></section>' +
+    '</div>' +
+    '<aside class="summary" aria-label="Order summary"><h2>Your order</h2><div class="mini-lines">' + lines + '</div>' +
+      '<div class="row total"><span>Total</span><span>' + HART.rupees(cart.getTotal()) + '</span></div>' +
+      '<p class="note">No payment is taken on this website. You pay only after I confirm your order.</p>' +
+      '<a class="link-under" style="align-self:center" href="cart.html">Edit cart</a></aside></div>';
 
-            const itemsHtml = order.items.map(item => `
-                <div style="padding: 0.8rem 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
-                    <div>
-                        <div style="font-weight: 600; color: #2c2c2c;">${item.name}</div>
-                        <div style="font-size: 0.9rem; color: #999;">Qty: ${item.quantity}</div>
-                    </div>
-                    <div style="font-weight: 600;">₹${(item.price * item.quantity).toLocaleString('en-IN')}</div>
-                </div>
-            `).join('');
+  function field(id, label, type, ac, req) {
+    var inputmode = id === 'pincode' ? ' inputmode="numeric" maxlength="6"' : '';
+    var msgs = { name: 'Please add your name.', phone: 'Please add a 10-digit phone number.', pincode: 'Please add a 6-digit PIN code.', city: 'Please add your city and state.', email: 'Please check your email address.' };
+    return '<div class="field"><label for="f-' + id + '">' + label + '</label><input id="f-' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '"' + inputmode + (req ? ' required' : '') + '><span class="err" id="e-' + id + '">' + msgs[id] + '</span></div>';
+  }
 
-            document.getElementById('orderItems').innerHTML = itemsHtml;
+  var form = document.getElementById('order-form');
+  form.querySelectorAll('input,textarea').forEach(function (el) {
+    var err = document.getElementById('e-' + el.name);
+    if (err) el.setAttribute('aria-describedby', err.id);
+  });
 
-            const subtotal = order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const tax = Math.round(subtotal * 0.18);
-            const total = subtotal + tax;
+  function check(name, ok) {
+    var el = form.elements[name], box = el.closest('.field');
+    box.classList.toggle('bad', !ok);
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
 
-            document.getElementById('subtotal').textContent = '₹' + subtotal.toLocaleString('en-IN');
-            document.getElementById('taxAmount').textContent = '₹' + tax.toLocaleString('en-IN');
-            document.getElementById('totalAmount').textContent = '₹' + total.toLocaleString('en-IN');
-        }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = {};
+    ['name', 'phone', 'email', 'pincode', 'address', 'city', 'note'].forEach(function (k) { v[k] = form.elements[k].value.trim(); });
+    var digits = v.phone.replace(/\D/g, '');
+    var ok = [
+      check('name', v.name.length > 1),
+      check('phone', digits.length >= 10),
+      check('email', !v.email || /^\S+@\S+\.\S+$/.test(v.email)),
+      check('pincode', /^\d{6}$/.test(v.pincode)),
+      check('address', v.address.length > 5),
+      check('city', v.city.length > 1)
+    ];
+    var first = ok.indexOf(false);
+    if (first > -1) { form.elements[['name', 'phone', 'email', 'pincode', 'address', 'city'][first]].focus(); return; }
 
-        function processPayment() {
-            const fullName = document.getElementById('fullName').value;
-            const email = document.getElementById('email').value;
-            const phone = document.getElementById('phone').value;
+    var text = 'Hello! I would like to order from H Art Store:\n\n' +
+      items.map(function (it) { return '• ' + it.name + (it.quantity > 1 ? ' × ' + it.quantity : '') + ' — ' + HART.rupees(it.price * it.quantity); }).join('\n') +
+      '\n\nTotal: ' + HART.rupees(cart.getTotal()) +
+      '\n\nName: ' + v.name + '\nPhone: ' + v.phone + (v.email ? '\nEmail: ' + v.email : '') +
+      '\nAddress: ' + v.address + ', ' + v.city + ' ' + v.pincode +
+      (v.note ? '\nNote: ' + v.note : '');
 
-            if (!fullName || !email || !phone) {
-                alert('Please fill in all required fields');
-                return;
-            }
+    try { localStorage.setItem('hart_last_order', JSON.stringify({ text: text, at: new Date().toISOString() })); } catch (err) {}
 
-            const subtotal = order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const tax = Math.round(subtotal * 0.18);
-            const total = subtotal + tax;
+    var box = document.getElementById('send-box');
+    box.innerHTML = '<h2>Your order is ready to send</h2>' +
+      '<p>Copy your order details, then send them to me. I usually reply within a day.</p>' +
+      '<pre id="order-text"></pre>' +
+      '<div class="btn-row">' +
+        '<button type="button" class="btn" id="copy-btn">Copy order details</button>' +
+        (C.whatsapp ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(text) + '">Send on WhatsApp</a>' : '') +
+        '<a class="btn btn-outline" target="_blank" rel="noopener" href="https://ig.me/m/' + (C.instagram || 'harshitak_art') + '">Send on Instagram</a>' +
+      '</div>' +
+      '<p class="note" style="color:var(--muted);font-size:14px">On Instagram, paste your order details into the chat. Your cart stays saved until you clear it. <button type="button" class="remove" id="clear-btn">Clear my cart</button></p>';
+    document.getElementById('order-text').textContent = text;
+    box.classList.add('show');
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-            // Razorpay Payment Gateway
-            const options = {
-                key: "rzp_test_1DP5MMOlF23sMR", // Replace with your key
-                amount: total * 100, // Amount in paise
-                currency: "INR",
-                name: "H Art Store",
-                description: `Purchase of ${order.items.length} items`,
-                prefill: {
-                    name: fullName,
-                    email: email,
-                    contact: phone
-                },
-                handler: function(response) {
-                    // Payment successful
-                    saveOrder(response.razorpay_payment_id);
-                },
-                theme: {
-                    color: "#c9b5a0"
-                }
-            };
-
-            const rzp = new Razorpay(options);
-            rzp.open();
-        }
-
-        function saveOrder(paymentId) {
-            const order = {
-                id: 'ORD-' + Date.now(),
-                paymentId: paymentId,
-                customerName: document.getElementById('fullName').value,
-                customerEmail: document.getElementById('email').value,
-                items: JSON.parse(localStorage.getItem('pendingOrder')).items,
-                timestamp: new Date().toLocaleString(),
-                status: 'completed'
-            };
-
-            // Save to localStorage (in production, send to backend)
-            let orders = JSON.parse(localStorage.getItem('orders') || '[]');
-            orders.push(order);
-            localStorage.setItem('orders', JSON.stringify(orders));
-
-            // Clear cart and pending order
-            cart.clearCart();
-            localStorage.removeItem('pendingOrder');
-
-            // Redirect to success page
-            window.location.href = 'order-success.html?orderId=' + order.id;
-        }
-
-        // Load initial data
-        loadOrderSummary();
-    </script>
+    document.getElementById('copy-btn').addEventListener('click', function () {
+      var b = this;
+      function done() { b.textContent = 'Copied'; HART.toast('Order details copied'); setTimeout(function () { b.textContent = 'Copy order details'; }, 2500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(document.getElementById('order-text'));
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand('copy'); done(); } catch (err) { HART.toast('Select the text above and copy it'); }
+      }
+    });
+    document.getElementById('clear-btn').addEventListener('click', function () {
+      cart.clearCart(); HART.toast('Cart cleared'); setTimeout(function () { location.href = 'index.html'; }, 900);
+    });
+  });
+})();
+</script>
 </body>
 </html>

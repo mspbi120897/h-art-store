@@ -321,16 +321,16 @@
             <h1>H Art Store</h1>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="originals.html">Originals</a></li>
-                <li><a href="prints.html">Prints</a></li>
-                <li><a href="calendars.html">Calendars</a></li>
-                <li><a href="wall-paintings.html">Wall Paintings</a></li>
+                <li><a href="category.html?c=originals">Originals</a></li>
+                <li><a href="category.html?c=prints">Prints</a></li>
+                <li><a href="category.html?c=stationery">Calendars</a></li>
+                <li><a href="category.html?c=originals&amp;sub=Wall+Paintings">Wall Paintings</a></li>
             </ul>
         </nav>
     </header>
 
     <div class="breadcrumb">
-        <a href="index.html">Home</a> / <a href="originals.html">Originals</a> / <span id="breadcrumb-title">CHAITRA</span>
+        <a href="index.html">Home</a> / <a href="category.html?c=originals">Originals</a> / <span id="breadcrumb-title">CHAITRA</span>
     </div>
 
     <div class="container">
@@ -339,19 +339,19 @@
             <div class="image-gallery">
                 <div class="thumbnail-list">
                     <div class="thumbnail active" data-index="0">
-                        <img src="https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Chaitra_wavylr.jpg" alt="View 1">
+                        <img src="img/chaitra.jpg" alt="View 1">
                     </div>
                     <div class="thumbnail" data-index="1">
-                        <img src="https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Chaitra_wavylr.jpg" alt="View 2">
+                        <img src="img/chaitra.jpg" alt="View 2">
                     </div>
                     <div class="thumbnail" data-index="2">
-                        <img src="https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Chaitra_wavylr.jpg" alt="View 3">
+                        <img src="img/chaitra.jpg" alt="View 3">
                     </div>
                 </div>
                 
                 <div class="main-image-container">
                     <div class="main-image-box">
-                        <img id="main-image" class="main-image" src="https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Chaitra_wavylr.jpg" alt="Chaitra">
+                        <img id="main-image" class="main-image" src="img/chaitra.jpg" alt="Chaitra">
                         <button class="nav-arrow prev">‹</button>
                         <button class="nav-arrow next">›</button>
                     </div>
@@ -360,12 +360,12 @@
 
             <!-- Right Side - Product Info -->
             <div class="product-info">
-                <div class="brand-name">ColourEarth</div>
+                <div class="brand-name">Harshita Kumrawat</div>
                 <h1 class="product-title" id="product-title">CHAITRA | HINDU CALENDAR</h1>
                 
                 <div class="price-section">
                     <div class="price" id="product-price">Rs. 10,000.00</div>
-                    <div class="tax-note">Original hand-painted acrylic artwork from the Hindu Calendar series</div>
+                    <div class="tax-note">Original artwork, hand-painted by Harshita Kumrawat</div>
                 </div>
 
                 <div class="specifications-box">
@@ -425,6 +425,8 @@
         <p>&copy; 2025 H Art Store. All rights reserved.</p>
     </footer>
 
+    <script src="js/photos.js"></script>
+    <script src="js/sold.js"></script>
     <script>
         // Painting data
         const paintings = {
@@ -435,7 +437,7 @@
                 description: "Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts with delicate floral motifs and warm spring colors.",
                 briefDescription: "Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Chaitra_wavylr.jpg",
+                image: "img/chaitra.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -449,7 +451,7 @@
                 description: "Vibrant flowers and warm sunshine celebrate the beauty of summer's arrival.",
                 briefDescription: "Vibrant flowers and warm sunshine celebrate the beauty of summer's arrival.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763295097/Vaishakh_z0qa1m.jpg",
+                image: "img/vaishakh.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -463,7 +465,7 @@
                 description: "The peak of summer brings golden warmth and abundant nature's bounty.",
                 briefDescription: "The peak of summer brings golden warmth and abundant nature's bounty.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Jyeshtha_qrweyz.jpg",
+                image: "img/jyeshtha.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -477,7 +479,7 @@
                 description: "Monsoon clouds gather, bringing life-giving rains and lush greenery to the land.",
                 briefDescription: "Monsoon clouds gather, bringing life-giving rains and lush greenery to the land.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Ashadh_ovvtnu.jpg",
+                image: "img/ashadh.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -491,7 +493,7 @@
                 description: "Sacred month of monsoon, when nature is at its most vibrant and fresh.",
                 briefDescription: "Sacred month of monsoon, when nature is at its most vibrant and fresh.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963163/Shrawan_grzsxz.jpg",
+                image: "img/shrawan.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -505,7 +507,7 @@
                 description: "Late monsoon beauty with lush landscapes and gentle rain showers.",
                 briefDescription: "Late monsoon beauty with lush landscapes and gentle rain showers.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/BHadrapad_nchz6o.jpg",
+                image: "img/bhadrapad.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -519,7 +521,7 @@
                 description: "Festive autumn month bringing celebrations and harvest abundance.",
                 briefDescription: "Festive autumn month bringing celebrations and harvest abundance.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963111/Ashwin_g5ley6.jpg",
+                image: "img/ashwin.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -533,7 +535,7 @@
                 description: "Month of lights and lamps, celebrating joy and spiritual awakening.",
                 briefDescription: "Month of lights and lamps, celebrating joy and spiritual awakening.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963114/Karthik_uvb6ub.jpg",
+                image: "img/karthik.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -547,7 +549,7 @@
                 description: "Pleasant winter begins with cool breezes and serene natural beauty.",
                 briefDescription: "Pleasant winter begins with cool breezes and serene natural beauty.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963115/Margashirsha_cbewfi.jpg",
+                image: "img/margashirsha.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -561,7 +563,7 @@
                 description: "Heart of winter brings crisp mornings and peaceful, misty landscapes.",
                 briefDescription: "Heart of winter brings crisp mornings and peaceful, misty landscapes.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963115/Paush_fmtxty.jpg",
+                image: "img/paush.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -575,7 +577,7 @@
                 description: "Sacred winter month of spiritual gatherings and holy celebrations.",
                 briefDescription: "Sacred winter month of spiritual gatherings and holy celebrations.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963114/Magh_lkzd6o.jpg",
+                image: "img/magh.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -589,7 +591,7 @@
                 description: "Spring's arrival brings colorful festivities and nature's renewal.",
                 briefDescription: "Spring's arrival brings colorful festivities and nature's renewal.",
                 price: "Rs. 10,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1760963112/Falgun_g6b5p3.jpg",
+                image: "img/falgun.jpg",
                 medium: "Acrylic on Canvas",
                 size: "10\" × 12\"",
                 orientation: "Portrait",
@@ -599,27 +601,13 @@
             },
 
             /* === A4 PAPER PAINTINGS === */
-            highway: {
-                title: "HIGHWAY JOURNEY",
-                displayTitle: "HIGHWAY JOURNEY | A4 ORIGINAL",
-                description: "Open road stretching toward distant mountains under a colorful sky.",
-                briefDescription: "Open road stretching toward distant mountains under a colorful sky.",
-                price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763315353/highway_d2e1k2.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Road & Mountains",
-                category: "a4",
-                series: "A4 Originals"
-            },
             bowl_of_health: {
                 title: "BOWL OF HEALTH",
                 displayTitle: "BOWL OF HEALTH | A4 ORIGINAL",
                 description: "Fresh fruits and vibrant colors celebrating nature's nutritious bounty.",
                 briefDescription: "Fresh fruits and vibrant colors celebrating nature's nutritious bounty.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312918/bowl_of_heath_hke0f0.jpg",
+                image: "img/bowl_of_heath.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
@@ -633,7 +621,7 @@
                 description: "Traditional chai seller amid blooming garden flowers and greenery.",
                 briefDescription: "Traditional chai seller amid blooming garden flowers and greenery.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312727/garden_chai_wala_rvfpch.jpg",
+                image: "img/garden_chai_wala.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
@@ -647,25 +635,11 @@
                 description: "Urban landscape with buildings and streets captured in vibrant colors.",
                 briefDescription: "Urban landscape with buildings and streets captured in vibrant colors.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312790/city_vibes_ixg0al.jpg",
+                image: "img/city_vibes.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
                 subject: "Cityscape",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            the_bridge: {
-                title: "THE BRIDGE",
-                displayTitle: "THE BRIDGE | A4 ORIGINAL",
-                description: "Rustic bridge over peaceful waters connecting nature's two sides.",
-                briefDescription: "Rustic bridge over peaceful waters connecting nature's two sides.",
-                price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312823/bridge_sfixei.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Landscape",
                 category: "a4",
                 series: "A4 Originals"
             },
@@ -675,7 +649,7 @@
                 description: "Serene boat sailing through calm waters under a tranquil sky.",
                 briefDescription: "Serene boat sailing through calm waters under a tranquil sky.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312862/boat_journey_nlzaei.jpg",
+                image: "img/boat_journey.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
@@ -689,7 +663,7 @@
                 description: "Romantic moment captured with two figures in a beautiful setting.",
                 briefDescription: "Romantic moment captured with two figures in a beautiful setting.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312694/just_u_n_me_dd55pi.jpg",
+                image: "img/just_u_n_me.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
@@ -697,19 +671,103 @@
                 category: "a4",
                 series: "A4 Originals"
             },
-            moon: {
-                title: "MOONLIT NIGHT",
-                displayTitle: "MOONLIT NIGHT | A4 ORIGINAL",
-                description: "Glowing moon illuminating the night sky with soft, magical light.",
-                briefDescription: "Glowing moon illuminating the night sky with soft, magical light.",
+            sunset_birds_at_dusk: {
+                title: "BIRDS AT DUSK",
+                displayTitle: "BIRDS AT DUSK | A4 ORIGINAL",
+                description: "A flock of birds crossing a glowing pink and orange sky as the sun sinks into the sea. Part of the Sunset Series.",
+                briefDescription: "A flock of birds crossing a glowing pink and orange sky as the sun sinks into the sea.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763315426/moon_tlskhv.jpg",
+                image: "images/paintings/sunset-birds-at-dusk-1.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
-                subject: "Night Sky",
+                subject: "Birds & Sea",
                 category: "a4",
-                series: "A4 Originals"
+                series: "Sunset Series"
+            },
+            sunset_palm_sunset: {
+                title: "PALM SUNSET",
+                displayTitle: "PALM SUNSET | A4 ORIGINAL",
+                description: "Two palm trees silhouetted against purple clouds and a soft golden sun. Part of the Sunset Series.",
+                briefDescription: "Two palm trees silhouetted against purple clouds and a soft golden sun.",
+                price: "Rs. 5,000.00",
+                image: "images/paintings/sunset-palm-sunset-1.jpg",
+                medium: "Acrylic on Paper",
+                size: "A4",
+                orientation: "Portrait",
+                subject: "Palms & Sea",
+                category: "a4",
+                series: "Sunset Series"
+            },
+            sunset_golden_sea: {
+                title: "GOLDEN SEA",
+                displayTitle: "GOLDEN SEA | A4 ORIGINAL",
+                description: "A sky of warm yellow melting into a calm turquoise sea. Part of the Sunset Series.",
+                briefDescription: "A sky of warm yellow melting into a calm turquoise sea.",
+                price: "Rs. 5,000.00",
+                image: "images/paintings/sunset-golden-sea-1.jpg",
+                medium: "Acrylic on Paper",
+                size: "A4",
+                orientation: "Portrait",
+                subject: "Golden Sea",
+                category: "a4",
+                series: "Sunset Series"
+            },
+            sunset_fire_sky: {
+                title: "FIRE SKY",
+                displayTitle: "FIRE SKY | A4 ORIGINAL",
+                description: "Bright orange clouds and a blazing sun reflected across the water. Part of the Sunset Series.",
+                briefDescription: "Bright orange clouds and a blazing sun reflected across the water.",
+                price: "Rs. 5,000.00",
+                image: "images/paintings/sunset-fire-sky-1.jpg",
+                medium: "Acrylic on Paper",
+                size: "A4",
+                orientation: "Portrait",
+                subject: "Fiery Sky",
+                category: "a4",
+                series: "Sunset Series"
+            },
+            sunset_blue_hour: {
+                title: "BLUE HOUR",
+                displayTitle: "BLUE HOUR | A4 ORIGINAL",
+                description: "A deep blue sea with a red sun slipping below the horizon. Part of the Sunset Series.",
+                briefDescription: "A deep blue sea with a red sun slipping below the horizon.",
+                price: "Rs. 5,000.00",
+                image: "images/paintings/sunset-blue-hour-1.jpg",
+                medium: "Acrylic on Paper",
+                size: "A4",
+                orientation: "Portrait",
+                subject: "Blue Hour",
+                category: "a4",
+                series: "Sunset Series"
+            },
+            sunset_pink_horizon: {
+                title: "PINK HORIZON",
+                displayTitle: "PINK HORIZON | A4 ORIGINAL",
+                description: "Soft pink and blue pastels over a quiet sea, with birds resting on the water. Part of the Sunset Series.",
+                briefDescription: "Soft pink and blue pastels over a quiet sea, with birds resting on the water.",
+                price: "Rs. 5,000.00",
+                image: "images/paintings/sunset-pink-horizon-1.jpg",
+                medium: "Acrylic on Paper",
+                size: "A4",
+                orientation: "Portrait",
+                subject: "Pastel Sea",
+                category: "a4",
+                series: "Sunset Series"
+            },
+            sunset_heron_at_sunset: {
+                title: "HERON AT SUNSET",
+                displayTitle: "HERON AT SUNSET | A4 ORIGINAL",
+                description: "A heron wading through pink water under a warm evening sky. Part of the Sunset Series.",
+                briefDescription: "A heron wading through pink water under a warm evening sky.",
+                price: "Rs. 5,000.00",
+                image: "images/paintings/sunset-heron-at-sunset-1.jpg",
+                medium: "Acrylic on Paper",
+                size: "A4",
+                orientation: "Portrait",
+                subject: "Heron & Sky",
+                category: "a4",
+                series: "Sunset Series"
             },
             the_land: {
                 title: "THE LAND",
@@ -717,25 +775,11 @@
                 description: "Expansive countryside landscape with rolling fields and open horizons.",
                 briefDescription: "Expansive countryside landscape with rolling fields and open horizons.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312646/land_qal3or.jpg",
+                image: "img/land.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
                 subject: "Countryside",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            secret_garden: {
-                title: "SECRET GARDEN",
-                displayTitle: "SECRET GARDEN | A4 ORIGINAL",
-                description: "Hidden garden sanctuary filled with blooming flowers and lush plants.",
-                briefDescription: "Hidden garden sanctuary filled with blooming flowers and lush plants.",
-                price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312611/garden_of91eh.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Garden",
                 category: "a4",
                 series: "A4 Originals"
             },
@@ -745,7 +789,7 @@
                 description: "Bright summer day inviting you to enjoy nature's warmth and beauty.",
                 briefDescription: "Bright summer day inviting you to enjoy nature's warmth and beauty.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312442/summers_calling_eda0e8.jpg",
+                image: "img/summers_calling.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
@@ -759,7 +803,7 @@
                 description: "Cozy house surrounded by nature, representing warmth and belonging.",
                 briefDescription: "Cozy house surrounded by nature, representing warmth and belonging.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312518/to_build_a_home_ragfcm.jpg",
+                image: "img/to_build_a_home.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
@@ -773,7 +817,7 @@
                 description: "Magical evening scene capturing a special moment under starlight.",
                 briefDescription: "Magical evening scene capturing a special moment under starlight.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312572/night_we_met_mi2vwm.jpg",
+                image: "img/night_we_met.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
@@ -787,7 +831,7 @@
                 description: "Two hearts intertwined in perfect harmony and eternal connection.",
                 briefDescription: "Two hearts intertwined in perfect harmony and eternal connection.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312365/soulmates_pupfct.jpg",
+                image: "img/soulmates.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
@@ -801,7 +845,7 @@
                 description: "Golden sunflowers swaying in the breeze under bright summer sun.",
                 briefDescription: "Golden sunflowers swaying in the breeze under bright summer sun.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763312196/sunflower_field_iiftgb.jpg",
+                image: "img/sunflower_field.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
@@ -815,7 +859,7 @@
                 description: "Warm golden hues painting the sky as day transitions to night.",
                 briefDescription: "Warm golden hues painting the sky as day transitions to night.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763313617/golden_sunset_1_2_odjxxs.jpg",
+                image: "img/golden_sunset_1_2.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Landscape",
@@ -829,19 +873,72 @@
                 description: "Ancient tree standing tall, witness to countless seasons and stories.",
                 briefDescription: "Ancient tree standing tall, witness to countless seasons and stories.",
                 price: "Rs. 5,000.00",
-                image: "https://res.cloudinary.com/dzn1xvdak/image/upload/v1763313575/old_tree_1_xo1qir.jpg",
+                image: "img/old_tree_1.jpg",
                 medium: "Acrylic on Paper",
                 size: "A4",
                 orientation: "Portrait",
                 subject: "Tree",
                 category: "a4",
                 series: "A4 Originals"
+            },
+            into_the_woods: {
+                title: "INTO THE WOODS",
+                displayTitle: "INTO THE WOODS | WALL PAINTING",
+                description: "A walk through a glowing forest after the rain, with trees in bright blues, reds and golds and warm lights shimmering on the wet path. Painted in bold, textured strokes.",
+                briefDescription: "A glowing forest after the rain, with warm lights shimmering on the wet path.",
+                price: "Rs. 7,500.00",
+                image: "images/paintings/into-the-woods-1.jpg",
+                medium: "Acrylic on Canvas",
+                size: "Canvas",
+                orientation: "Square",
+                subject: "Forest",
+                category: "wall",
+                series: "Wall Paintings"
+            },
+            dancing_peacock: {
+                title: "DANCING PEACOCK",
+                displayTitle: "DANCING PEACOCK | ROUND CANVAS ORIGINAL",
+                description: "A proud peacock in shimmering blues and greens, glowing against a fiery red sky of feathers. Painted with thick, textured strokes that catch the light.",
+                briefDescription: "A proud peacock in shimmering blues and greens, glowing against a fiery red sky of feathers.",
+                price: "Rs. 3,500.00",
+                image: "images/paintings/dancing-peacock-1.jpg",
+                medium: "Acrylic on Canvas",
+                size: "Round canvas",
+                orientation: "Round",
+                subject: "Peacock",
+                category: "round",
+                series: "Round Canvas Originals"
+            },
+            morning_at_the_lotus_pond: {
+                title: "MORNING AT THE LOTUS POND",
+                displayTitle: "MORNING AT THE LOTUS POND | ROUND CANVAS ORIGINAL",
+                description: "Pink lotuses opening to the first light, floating on a calm, colourful pond. Photographed beside the real lotus pond that inspired it.",
+                briefDescription: "Pink lotuses opening to the first light, floating on a calm, colourful pond.",
+                price: "Rs. 3,000.00",
+                image: "images/paintings/morning-at-the-lotus-pond-1.jpg",
+                medium: "Acrylic on Canvas",
+                size: "10 inch round canvas",
+                orientation: "Round",
+                subject: "Lotus",
+                category: "round",
+                series: "Round Canvas Originals"
             }
         };
 
         // Cart and wishlist storage
         let cart = JSON.parse(localStorage.getItem('cart') || '[]');
         let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+
+        // Real photos for this painting (js/photos.js): rebuild the thumbnails before the gallery starts
+        const photoId = new URLSearchParams(window.location.search).get('id');
+        const realPhotos = (window.HART_PHOTOS || {})[photoId];
+        // Trim the white paper margin around scanned paintings (Cloudinary e_trim)
+        Object.keys(paintings).forEach(k => { const u = paintings[k].image; if (u && u.indexOf('/upload/') > -1 && u.indexOf('e_trim') === -1) paintings[k].image = u.replace('/upload/', '/upload/e_trim:10/f_auto,q_auto/'); });
+        Object.keys(window.HART_PHOTOS || {}).forEach(k => { if (paintings[k]) paintings[k].image = window.HART_PHOTOS[k][0]; });
+        if (realPhotos && paintings[photoId]) {
+            document.querySelector('.thumbnail-list').innerHTML = realPhotos.map((src, i) =>
+                `<div class="thumbnail${i === 0 ? ' active' : ''}" data-index="${i}"><img src="${src}" alt="View ${i + 1}"></div>`).join('');
+        }
 
         // Image gallery with zoom on hover
         let currentImageIndex = 0;
@@ -901,13 +998,20 @@
             document.querySelector('.brief-description').textContent = painting.briefDescription;
             document.querySelector('.full-description-text').textContent = painting.description;
             document.getElementById('product-price').textContent = painting.price;
+            if ((window.HART_SOLD || []).indexOf(paintingId) > -1) {
+                const priceEl = document.getElementById('product-price');
+                priceEl.innerHTML = '<span style="text-decoration: line-through; opacity: .6">' + painting.price + '</span> <span style="display:inline-block; margin-left:10px; padding:4px 12px; border-radius:999px; background:#3E3226; color:#fff; font-size:15px; vertical-align:middle">Sold</span>';
+                const buy = document.querySelector('.add-to-cart-btn');
+                buy.textContent = 'Sold'; buy.disabled = true; buy.style.opacity = '.55'; buy.style.cursor = 'not-allowed';
+                buy.addEventListener('click', e => e.stopImmediatePropagation(), true);
+            }
             document.getElementById('spec-medium-top').textContent = painting.medium;
             document.getElementById('spec-size-top').textContent = painting.size;
             document.getElementById('spec-orientation-top').textContent = painting.orientation || '';
 
             // Update all images (same image in all thumbnails for now)
             mainImage.src = painting.image;
-            images.forEach(img => img.src = painting.image);
+            if (!realPhotos) images.forEach(img => img.src = painting.image);
             
             document.title = painting.title + ' - H Art Store';
 
@@ -952,6 +1056,22 @@
                     cart.push(cartItem);
                 }
                 localStorage.setItem('cart', JSON.stringify(cart));
+
+                // Also save to the cart that cart.html and checkout read (artstore_cart)
+                const shopCart = JSON.parse(localStorage.getItem('artstore_cart') || '[]');
+                const shopItem = shopCart.find(item => item.id === paintingId);
+                if (shopItem) {
+                    shopItem.quantity += 1;
+                } else {
+                    shopCart.push({
+                        id: paintingId,
+                        name: painting.title.charAt(0) + painting.title.slice(1).toLowerCase(),
+                        price: parseInt(painting.price.replace(/\.\d+$/, '').replace(/[^\d]/g, ''), 10),
+                        image: painting.image,
+                        quantity: 1
+                    });
+                }
+                localStorage.setItem('artstore_cart', JSON.stringify(shopCart));
                 
                 // Also add to wishlist
                 if (!wishlist.includes(paintingId)) {
@@ -1004,8 +1124,10 @@
             if (subtitle) {
                 if (category === 'hindu-calendar') {
                     subtitle.textContent = 'Explore more paintings from our Hindu Calendar collection';
-                } else {
+                } else if (category === 'a4') {
                     subtitle.textContent = 'Explore more original A4 paintings from this collection';
+                } else {
+                    subtitle.textContent = 'Explore more original paintings';
                 }
             }
 
