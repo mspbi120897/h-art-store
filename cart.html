@@ -49,17 +49,13 @@
 </footer>
 
 <script src="js/cart.js"></script>
-<script src="js/photos.js"></script>
-<script src="js/sold.js"></script>
 <script src="js/catalog.js"></script>
 <script>
-(function () {
+HART.ready(function () {
   var E = HART.esc, root = document.getElementById('cart-root');
-  // Originals and collection pieces are one of a kind, so only one can be ordered
+  // Originals are one of a kind, so only one can be ordered
   var single = {};
-  HART.categories.forEach(function (c) {
-    if (c.id === 'originals' || c.id === 'collections') c.items.forEach(function (p) { single[p.id] = true; });
-  });
+  HART.products.forEach(function (p) { if (p.oneOfAKind) single[p.id] = true; });
 
   function render() {
     var items = cart.getItems();
@@ -99,7 +95,7 @@
   cart.getItems().forEach(function (it) { if (single[it.id] && it.quantity > 1) cart.updateQuantity(it.id, 1); });
   window.addEventListener('cartUpdated', render);
   render();
-})();
+});
 </script>
 </body>
 </html>

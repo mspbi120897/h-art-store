@@ -62,11 +62,9 @@
 </footer>
 
 <script src="js/cart.js"></script>
-<script src="js/photos.js"></script>
-<script src="js/sold.js"></script>
 <script src="js/catalog.js"></script>
 <script>
-(function () {
+HART.ready(function () {
   var E = HART.esc, C = HART.categories;
 
   // ---- Hero slides: one per category ----
@@ -135,7 +133,7 @@
     b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
     var strip = document.getElementById('strip-' + i); strip.innerHTML = cards(C[i], sub || null) + viewAll(C[i]); strip.scrollLeft = 0;
   });
-})();
+});
 </script>
 </body>
 </html>

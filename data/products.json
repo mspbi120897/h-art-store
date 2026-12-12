@@ -1,0 +1,760 @@
+[
+  {
+    "id": "into_the_woods",
+    "name": "Into the Woods",
+    "category": "Wall Paintings",
+    "collection": "",
+    "price": 7500,
+    "short_note": "Rainy forest lights",
+    "description": "A walk through a glowing forest after the rain, with trees in bright blues, reds and golds and warm lights shimmering on the wet path. Painted in bold, textured strokes.",
+    "medium": "Acrylic on Canvas",
+    "size": "Canvas",
+    "photos": [
+      "images/paintings/into-the-woods-1.jpg",
+      "images/paintings/into-the-woods-2.jpg",
+      "images/paintings/into-the-woods-3.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "wall_painting_nature",
+    "name": "Nature's Symphony",
+    "category": "Wall Paintings",
+    "collection": "",
+    "price": 25000,
+    "short_note": "Large statement piece",
+    "description": "",
+    "medium": "",
+    "size": "",
+    "photos": [],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "wall_painting_garden",
+    "name": "Garden Dreams",
+    "category": "Wall Paintings",
+    "collection": "",
+    "price": 25000,
+    "short_note": "Large statement piece",
+    "description": "",
+    "medium": "",
+    "size": "",
+    "photos": [],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "wall_painting_landscape",
+    "name": "Mountain Vista",
+    "category": "Wall Paintings",
+    "collection": "",
+    "price": 20000,
+    "short_note": "Large statement piece",
+    "description": "",
+    "medium": "",
+    "size": "",
+    "photos": [],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "bowl_of_health",
+    "name": "Bowl of Health",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Still Life",
+    "description": "Fresh fruits and vibrant colors celebrating nature's nutritious bounty.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "img/bowl_of_heath.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "garden_chai_wala",
+    "name": "Garden Chai Wala",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Everyday Life",
+    "description": "Traditional chai seller amid blooming garden flowers and greenery.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/garden-chai-wala-1.jpg",
+      "images/paintings/garden-chai-wala-2.jpg",
+      "images/paintings/garden-chai-wala-3.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "city_vibes",
+    "name": "City Vibes",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Cityscape",
+    "description": "Urban landscape with buildings and streets captured in vibrant colors.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/city-vibes-1.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "boat_journey",
+    "name": "Boat Journey",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Boat & Water",
+    "description": "Serene boat sailing through calm waters under a tranquil sky.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/boat-journey-1.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "just_u_n_me",
+    "name": "Just You & Me",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Romance",
+    "description": "Romantic moment captured with two figures in a beautiful setting.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/just-u-n-me-1.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "the_land",
+    "name": "The Land",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Countryside",
+    "description": "Expansive countryside landscape with rolling fields and open horizons.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/the-land-1.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "summers_calling",
+    "name": "Summer's Calling",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Summer Landscape",
+    "description": "Bright summer day inviting you to enjoy nature's warmth and beauty.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/summers-calling-1.jpg",
+      "images/paintings/summers-calling-2.jpg",
+      "images/paintings/summers-calling-3.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "to_build_a_home",
+    "name": "To Build a Home",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Home & Nature",
+    "description": "Cozy house surrounded by nature, representing warmth and belonging.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/to-build-a-home-1.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "the_night_we_met",
+    "name": "The Night We Met",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Evening Romance",
+    "description": "Magical evening scene capturing a special moment under starlight.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/the-night-we-met-1.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "soulmates",
+    "name": "Soulmates",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Love",
+    "description": "Two hearts intertwined in perfect harmony and eternal connection.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/soulmates-1.jpg",
+      "images/paintings/soulmates-2.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunflower_field",
+    "name": "Sunflower Field",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Flowers",
+    "description": "Golden sunflowers swaying in the breeze under bright summer sun.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "img/sunflower_field.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "golden_sunset",
+    "name": "Golden Sunset",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Sunset",
+    "description": "Warm golden hues painting the sky as day transitions to night.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/golden-sunset-1.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "the_old_tree",
+    "name": "The Old Tree",
+    "category": "A4 Paintings",
+    "collection": "",
+    "price": 5000,
+    "short_note": "Tree",
+    "description": "Ancient tree standing tall, witness to countless seasons and stories.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/the-old-tree-1.jpg",
+      "images/paintings/the-old-tree-2.jpg",
+      "images/paintings/the-old-tree-3.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "dancing_peacock",
+    "name": "Dancing Peacock",
+    "category": "Round Canvas",
+    "collection": "",
+    "price": 3500,
+    "short_note": "Round canvas",
+    "description": "A proud peacock in shimmering blues and greens, glowing against a fiery red sky of feathers. Painted with thick, textured strokes that catch the light.",
+    "medium": "Acrylic on Canvas",
+    "size": "Round canvas",
+    "photos": [
+      "images/paintings/dancing-peacock-1.jpg",
+      "images/paintings/dancing-peacock-2.jpg",
+      "images/paintings/dancing-peacock-3.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "morning_at_the_lotus_pond",
+    "name": "Morning at the Lotus Pond",
+    "category": "Round Canvas",
+    "collection": "",
+    "price": 3000,
+    "short_note": "10 inch round canvas",
+    "description": "Pink lotuses opening to the first light, floating on a calm, colourful pond. Photographed beside the real lotus pond that inspired it.",
+    "medium": "Acrylic on Canvas",
+    "size": "10 inch round canvas",
+    "photos": [
+      "images/paintings/morning-at-the-lotus-pond-1.jpg",
+      "images/paintings/morning-at-the-lotus-pond-2.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_birds_at_dusk",
+    "name": "Birds at Dusk",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Birds & Sea",
+    "description": "A flock of birds crossing a glowing pink and orange sky as the sun sinks into the sea. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-birds-at-dusk-1.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_palm_sunset",
+    "name": "Palm Sunset",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Palms & Sea",
+    "description": "Two palm trees silhouetted against purple clouds and a soft golden sun. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-palm-sunset-1.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_golden_sea",
+    "name": "Golden Sea",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Golden Sea",
+    "description": "A sky of warm yellow melting into a calm turquoise sea. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-golden-sea-1.jpg",
+      "images/paintings/sunset-series-group.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_fire_sky",
+    "name": "Fire Sky",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Fiery Sky",
+    "description": "Bright orange clouds and a blazing sun reflected across the water. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-fire-sky-1.jpg",
+      "images/paintings/sunset-series-group.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_blue_hour",
+    "name": "Blue Hour",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Blue Hour",
+    "description": "A deep blue sea with a red sun slipping below the horizon. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-blue-hour-1.jpg",
+      "images/paintings/sunset-series-group.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_pink_horizon",
+    "name": "Pink Horizon",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Pastel Sea",
+    "description": "Soft pink and blue pastels over a quiet sea, with birds resting on the water. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-pink-horizon-1.jpg"
+    ],
+    "sold": true,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "sunset_heron_at_sunset",
+    "name": "Heron at Sunset",
+    "category": "A4 Paintings",
+    "collection": "Sunset Series",
+    "price": 5000,
+    "short_note": "Heron & Sky",
+    "description": "A heron wading through pink water under a warm evening sky. Part of the Sunset Series.",
+    "medium": "Acrylic on Paper",
+    "size": "A4",
+    "photos": [
+      "images/paintings/sunset-heron-at-sunset-1.jpg",
+      "images/paintings/sunset-series-group.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": false
+  },
+  {
+    "id": "desk_calendar",
+    "name": "Desk Calendar",
+    "category": "Calendars",
+    "collection": "",
+    "price": 299,
+    "short_note": "Includes a wooden stand",
+    "description": "A 6 × 4 inch desk calendar with my paintings, on its own wooden stand.",
+    "medium": "",
+    "size": "6 × 4 inches",
+    "photos": [],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": true,
+    "hide": false
+  },
+  {
+    "id": "chaitra",
+    "name": "Chaitra",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Seasonal Nature",
+    "description": "Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts with delicate floral motifs and warm spring colors.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/chaitra.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "vaishakh",
+    "name": "Vaishakh",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Summer Florals",
+    "description": "Vibrant flowers and warm sunshine celebrate the beauty of summer's arrival.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/vaishakh.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "jyeshtha",
+    "name": "Jyeshtha",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Summer Abundance",
+    "description": "The peak of summer brings golden warmth and abundant nature's bounty.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/jyeshtha.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "ashadh",
+    "name": "Ashadh",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Monsoon Beginning",
+    "description": "Monsoon clouds gather, bringing life-giving rains and lush greenery to the land.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/ashadh.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "shrawan",
+    "name": "Shrawan",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Monsoon Peak",
+    "description": "Sacred month of monsoon, when nature is at its most vibrant and fresh.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/shrawan.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "bhadrapada",
+    "name": "Bhadrapada",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Late Monsoon",
+    "description": "Late monsoon beauty with lush landscapes and gentle rain showers.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/bhadrapad.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "ashwin",
+    "name": "Ashwin",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Autumn Festival",
+    "description": "Festive autumn month bringing celebrations and harvest abundance.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/ashwin.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "karthik",
+    "name": "Karthik",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Festival of Lights",
+    "description": "Month of lights and lamps, celebrating joy and spiritual awakening.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/karthik.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "margashirsha",
+    "name": "Margashirsha",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Early Winter",
+    "description": "Pleasant winter begins with cool breezes and serene natural beauty.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/margashirsha.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "pausha",
+    "name": "Pausha",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Deep Winter",
+    "description": "Heart of winter brings crisp mornings and peaceful, misty landscapes.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/paush.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "magh",
+    "name": "Magh",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Sacred Winter",
+    "description": "Sacred winter month of spiritual gatherings and holy celebrations.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/magh.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "falgun",
+    "name": "Falgun",
+    "category": "Wall Paintings",
+    "collection": "Hindu Month Series",
+    "price": 10000,
+    "short_note": "Spring Festival",
+    "description": "Spring's arrival brings colorful festivities and nature's renewal.",
+    "medium": "Acrylic on Canvas",
+    "size": "10\" × 12\"",
+    "photos": [
+      "img/falgun.jpg"
+    ],
+    "sold": false,
+    "coming_soon": false,
+    "new_arrival": false,
+    "hide": true
+  },
+  {
+    "id": "notepads",
+    "name": "Notepads",
+    "category": "Notepads",
+    "collection": "",
+    "price": 0,
+    "short_note": "Art stationery",
+    "description": "",
+    "medium": "",
+    "size": "",
+    "photos": [],
+    "sold": false,
+    "coming_soon": true,
+    "new_arrival": true,
+    "hide": false
+  },
+  {
+    "id": "notebooks",
+    "name": "Notebooks",
+    "category": "Notebooks",
+    "collection": "",
+    "price": 0,
+    "short_note": "Art stationery",
+    "description": "",
+    "medium": "",
+    "size": "",
+    "photos": [],
+    "sold": false,
+    "coming_soon": true,
+    "new_arrival": true,
+    "hide": false
+  },
+  {
+    "id": "journals",
+    "name": "Journals",
+    "category": "Journals",
+    "collection": "",
+    "price": 0,
+    "short_note": "Art stationery",
+    "description": "",
+    "medium": "",
+    "size": "",
+    "photos": [],
+    "sold": false,
+    "coming_soon": true,
+    "new_arrival": true,
+    "hide": false
+  }
+]

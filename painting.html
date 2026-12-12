@@ -1,1170 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painting Details - H Art Store</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Source Sans Pro', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #ffffff;
-        }
-        h1, h2, h3 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-weight: 500;
-        }
-        .header {
-            background: linear-gradient(135deg, #d4c3b2, #c9b5a0);
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        .nav h1 { font-size: 2rem; color: white; margin: 0; }
-        .nav ul {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-        .nav a {
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-        }
-        .nav a:hover {
-            background: rgba(255,255,255,0.2);
-            transform: translateY(-2px);
-        }
-        .breadcrumb {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 0 20px;
-            font-size: 0.9rem;
-            color: #999;
-        }
-        .breadcrumb a {
-            color: #666;
-            text-decoration: none;
-        }
-        .breadcrumb a:hover {
-            color: #c9b5a0;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .product-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 3rem;
-        }
-        
-        /* Left Side - Image Gallery */
-        .image-gallery {
-            display: flex;
-            gap: 1rem;
-        }
-        .thumbnail-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .thumbnail {
-            width: 80px;
-            height: 100px;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            cursor: pointer;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            background: #f5f5f5;
-            padding: 0.2cm;
-        }
-        .thumbnail:hover, .thumbnail.active {
-            border-color: #c9b5a0;
-        }
-        .thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .main-image-container {
-            flex: 1;
-            position: relative;
-        }
-        .main-image-box {
-            width: 100%;
-            height: 500px;
-            border-radius: 12px;
-            background: #f5f5f5;
-            position: relative;
-            cursor: crosshair;
-            padding: 0.5cm;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .main-image {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            transition: none;
-        }
-        .nav-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: white;
-            border: none;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-        .nav-arrow:hover {
-            background: #c9b5a0;
-            color: white;
-        }
-        .nav-arrow.prev { left: 10px; }
-        .nav-arrow.next { right: 10px; }
-        
-        /* Right Side - Product Info */
-        .product-info {
-            padding: 1rem 0;
-        }
-        .brand-name {
-            color: #999;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.5rem;
-        }
-        .product-title {
-            font-size: 2.2rem;
-            color: #2c2c2c;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-            font-weight: 600;
-        }
-        .price-section {
-            margin: 1.5rem 0;
-        }
-        .price {
-            font-size: 1.8rem;
-            color: #2c2c2c;
-            font-weight: 600;
-        }
-        .tax-note {
-            color: #666;
-            font-size: 0.85rem;
-            margin-top: 0.3rem;
-        }
-        .tax-note a {
-            color: #c9b5a0;
-            text-decoration: underline;
-        }
-        .specifications-box {
-            background: #f8f6f4;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            margin: 1.5rem 0;
-        }
-        .specifications-box h3 {
-            color: #c9b5a0;
-            font-size: 0.9rem;
-            margin-bottom: 0.8rem;
-        }
-        .spec-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.4rem 0;
-            border-bottom: 1px solid #e0e0e0;
-        }
-        .spec-item:last-child {
-            border-bottom: none;
-        }
-        .spec-label {
-            color: #666;
-            font-weight: 600;
-            font-size: 0.8rem;
-        }
-        .spec-value {
-            color: #2c2c2c;
-            font-size: 0.8rem;
-        }
-        .add-cart-row {
-            display: flex;
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-        .add-to-cart-btn {
-            flex: 1;
-            padding: 1rem;
-            background: #c9b5a0;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .add-to-cart-btn:hover {
-            background: #b8a290;
-        }
-        .wishlist-btn {
-            width: 50px;
-            height: 50px;
-            padding: 0;
-            background: white;
-            color: #c9b5a0;
-            border: 2px solid #c9b5a0;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .wishlist-btn:hover {
-            background: #c9b5a0;
-            color: white;
-        }
-        .wishlist-btn.active {
-            background: #c9b5a0;
-            color: white;
-        }
-        .wishlist-btn svg {
-            width: 24px;
-            height: 24px;
-        }
-        
-        /* About Painting Section */
-        .about-section-inline {
-            margin-top: 1rem;
-        }
-        .about-section-inline h3 {
-            color: #8b4789;
-            font-size: 1.5rem;
-            margin: 2rem 0 1rem 0;
-        }
-        .about-description {
-            line-height: 1.8;
-            color: #555;
-            font-size: 1.05rem;
-        }
-
-        footer {
-            background: #a89584;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-        
-        @media (max-width: 768px) {
-            .product-layout {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            .nav {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 1rem;
-            }
-            .image-gallery {
-                flex-direction: column-reverse;
-            }
-            .thumbnail-list {
-                flex-direction: row;
-                overflow-x: auto;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Original hand-painted art and art stationery by Harshita Kumrawat.">
+<title>H Art Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-    <header class="header">
-        <nav class="nav">
-            <h1>H Art Store</h1>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="category.html?c=originals">Originals</a></li>
-                <li><a href="category.html?c=prints">Prints</a></li>
-                <li><a href="category.html?c=stationery">Calendars</a></li>
-                <li><a href="category.html?c=originals&amp;sub=Wall+Paintings">Wall Paintings</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <div class="breadcrumb">
-        <a href="index.html">Home</a> / <a href="category.html?c=originals">Originals</a> / <span id="breadcrumb-title">CHAITRA</span>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">H Art Store<span class="logo-by">by Harshita Kumrawat</span></a>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
+      <a href="index.html#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="wishlist.html">Wishlist</a>
+      <a href="cart.html" class="nav-cart">Cart (<span data-cart-count>0</span>)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap product" id="product-root" aria-live="polite"></main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col"><span class="brand">H Art Store</span><span>Original paintings by Harshita Kumrawat, hand-painted in India.</span>
+        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
+      <div class="col"><strong>Shop</strong><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div>
+      <div class="col"><strong>Your order</strong><a href="cart.html">Cart</a><a href="wishlist.html">Wishlist</a><a href="checkout.html">Checkout</a></div>
+      <div class="col"><strong>Shipping &amp; returns</strong><span class="small">Every order is packed carefully by hand before it ships.</span><span class="small">Each original is one of a kind. If anything arrives damaged, message me with a photo and I'll help sort it out.</span></div>
     </div>
+    <div class="bottom">© 2026 H Art Store. All rights reserved.</div>
+  </div>
+</footer>
 
-    <div class="container">
-        <div class="product-layout">
-            <!-- Left Side - Image Gallery -->
-            <div class="image-gallery">
-                <div class="thumbnail-list">
-                    <div class="thumbnail active" data-index="0">
-                        <img src="img/chaitra.jpg" alt="View 1">
-                    </div>
-                    <div class="thumbnail" data-index="1">
-                        <img src="img/chaitra.jpg" alt="View 2">
-                    </div>
-                    <div class="thumbnail" data-index="2">
-                        <img src="img/chaitra.jpg" alt="View 3">
-                    </div>
-                </div>
-                
-                <div class="main-image-container">
-                    <div class="main-image-box">
-                        <img id="main-image" class="main-image" src="img/chaitra.jpg" alt="Chaitra">
-                        <button class="nav-arrow prev">‹</button>
-                        <button class="nav-arrow next">›</button>
-                    </div>
-                </div>
-            </div>
+<script src="js/cart.js"></script>
+<script src="js/wishlist.js"></script>
+<script src="js/catalog.js"></script>
+<script>
+HART.ready(function () {
+  var E = HART.esc, root = document.getElementById('product-root');
+  var id = new URLSearchParams(location.search).get('id');
+  var p = HART.find(id);
 
-            <!-- Right Side - Product Info -->
-            <div class="product-info">
-                <div class="brand-name">Harshita Kumrawat</div>
-                <h1 class="product-title" id="product-title">CHAITRA | HINDU CALENDAR</h1>
-                
-                <div class="price-section">
-                    <div class="price" id="product-price">Rs. 10,000.00</div>
-                    <div class="tax-note">Original artwork, hand-painted by Harshita Kumrawat</div>
-                </div>
+  if (!p) {
+    root.innerHTML = '<div class="not-found"><h1 class="h2">We couldn\'t find that piece</h1><p class="lead" style="margin-top:12px">It may have moved. Have a look around the shop instead.</p><div class="btn-row" style="justify-content:center;margin-top:20px"><a class="btn" href="shop.html">Browse the shop</a></div></div>';
+    return;
+  }
 
-                <div class="specifications-box">
-                    <h3>Specifications</h3>
-                    <div class="spec-item">
-                        <span class="spec-label">Medium</span>
-                        <span class="spec-value" id="spec-medium-top">Acrylic on Canvas</span>
-                    </div>
-                    <div class="spec-item">
-                        <span class="spec-label">Size</span>
-                        <span class="spec-value" id="spec-size-top">10" × 12"</span>
-                    </div>
-                    <div class="spec-item">
-                        <span class="spec-label">Orientation</span>
-                        <span class="spec-value" id="spec-orientation-top">Portrait</span>
-                    </div>
-                </div>
+  var cat = HART.categories.filter(function (c) { return c.id === p.cat; })[0] || {};
+  document.title = p.name + ' — H Art Store';
+  var md = document.querySelector('meta[name="description"]');
+  if (md && p.description) md.setAttribute('content', p.description.slice(0, 155));
 
-                <div class="add-cart-row">
-                    <button class="add-to-cart-btn">Add to cart</button>
-                    <button class="wishlist-btn" title="Add to Wishlist">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                        </svg>
-                    </button>
-                </div>
+  var photos = p.photos.length ? p.photos : [p.image];
+  var facts = [];
+  if (p.medium) facts.push(['Medium', p.medium]);
+  if (p.size) facts.push(['Size', p.size]);
+  facts.push(['Category', p.sub]);
+  if (p.collection) facts.push(['Collection', p.collection]);
+  if (p.oneOfAKind) facts.push(['Edition', 'Original, one of a kind']);
 
-                <!-- About Painting Section - Inline -->
-                <div class="about-section-inline">
-                    <h3>About Painting</h3>
-                    <div class="about-description">
-                        <p id="full-description-inline" class="brief-description">
-                            Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts with delicate floral motifs and warm spring colors.
-                        </p>
-                        <p class="full-description-text" style="display: none;">
-                            Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts with delicate floral motifs and warm spring colors. The artwork celebrates the beauty of nature awakening after winter, featuring intricate details that represent growth, hope, and the cyclical nature of life. Each brushstroke tells a story of transformation and rebirth, making this piece perfect for those seeking to bring positive energy and natural beauty into their living spaces.
-                        </p>
-                        <button id="read-more-btn" style="background: none; border: none; color: #c9b5a0; cursor: pointer; text-decoration: underline; padding: 0; margin-top: 0.5rem; font-size: 0.95rem;">Read more</button>
-                    </div>
-                </div>
-            </div>
-        </div>
+  var status = p.soon ? '<span class="pill">Coming soon</span>'
+    : p.sold ? '<span class="pill sold">Sold</span>'
+    : p.oneOfAKind ? '<span class="pill">One of a kind</span>' : '';
 
-        <!-- Recommended Paintings Section -->
-        <div class="recommended-section" style="margin-top: 4rem; padding-top: 3rem; border-top: 2px solid #e0e0e0;">
-            <h2 style="text-align: center; color: #d4c3b2; font-size: 2rem; margin-bottom: 0.5rem;">You May Also Like</h2>
-            <p id="recommended-subtitle" style="text-align: center; color: #666; font-size: 1rem; margin-bottom: 2rem;">
-                Explore more paintings from our Hindu Calendar collection
-            </p>
-            <div class="product-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 900px; margin: 0 auto;">
-                <!-- Recommended paintings will be loaded here dynamically -->
-            </div>
-        </div>
-    </div>
+  var ig = (window.HART_CONTACT && window.HART_CONTACT.instagram) || 'harshitak_art';
+  var actions = '';
+  if (!p.soon && !p.sold) actions += HART.buyBtn(p, 'btn', 'Add to cart');
+  actions += '<button type="button" class="btn btn-outline wish-btn" id="wish-btn" aria-pressed="false">Add to wishlist</button>';
+  var ask = p.sold ? 'This piece has found its home. Message me if you would like something similar painted for you.'
+    : p.soon ? 'This is on its way. Message me to hear first when it arrives.'
+    : 'Questions about this piece? I am happy to send more photos.';
 
-    <footer>
-        <p>&copy; 2025 H Art Store. All rights reserved.</p>
-    </footer>
+  root.innerHTML =
+    '<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="category.html?c=' + p.cat + '">' + E(cat.name || 'Shop') + '</a><span aria-hidden="true">›</span><span style="color: var(--ink)">' + E(p.name) + '</span></nav>' +
+    '<div class="product-layout">' +
+      '<div><div class="gallery-main">' + HART.soldTag(p) +
+        '<img id="main-img" src="' + E(photos[0]) + '" alt="' + E(p.name) + '">' +
+        (photos.length > 1 ? '<button type="button" class="arrow prev" aria-label="Previous photo">‹</button><button type="button" class="arrow next" aria-label="Next photo">›</button>' : '') +
+      '</div>' +
+      (photos.length > 1 ? '<div class="thumbs" role="group" aria-label="Photos">' + photos.map(function (src, i) {
+        return '<button type="button" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + E(src) + '" alt=""></button>';
+      }).join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="product-info">' +
+        '<p class="eyebrow">' + E(p.collection || p.sub) + '</p>' +
+        '<h1>' + E(p.name) + '</h1>' +
+        '<div class="price-line">' + (p.soon ? '' : '<span class="big-price">' + HART.rupees(p.price) + '</span>') + status + '</div>' +
+        (p.description ? '<p class="desc">' + E(p.description) + '</p>' : (p.note ? '<p class="desc">' + E(p.note) + '</p>' : '')) +
+        '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + E(f[0]) + '</dt><dd>' + E(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        '<div class="btn-row">' + actions + '</div>' +
+        '<p class="small-note">' + E(ask) + ' <a class="link-under" href="https://ig.me/m/' + E(ig) + '" target="_blank" rel="noopener">Message me on Instagram</a></p>' +
+      '</div>' +
+    '</div>' +
+    '<section class="related" id="related" hidden><h2>You may also like</h2><div class="coll-grid" id="related-grid"></div></section>';
 
-    <script src="js/photos.js"></script>
-    <script src="js/sold.js"></script>
-    <script>
-        // Painting data
-        const paintings = {
-            /* === HINDU CALENDAR SERIES === */
-            chaitra: {
-                title: "CHAITRA",
-                displayTitle: "CHAITRA | HINDU CALENDAR",
-                description: "Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts with delicate floral motifs and warm spring colors.",
-                briefDescription: "Spring blooms and new beginnings mark the first month of the Hindu calendar. This vibrant painting captures the essence of renewal and fresh starts.",
-                price: "Rs. 10,000.00",
-                image: "img/chaitra.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Seasonal Nature",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            vaishakh: {
-                title: "VAISHAKH",
-                displayTitle: "VAISHAKH | HINDU CALENDAR",
-                description: "Vibrant flowers and warm sunshine celebrate the beauty of summer's arrival.",
-                briefDescription: "Vibrant flowers and warm sunshine celebrate the beauty of summer's arrival.",
-                price: "Rs. 10,000.00",
-                image: "img/vaishakh.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Summer Florals",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            jyeshtha: {
-                title: "JYESHTHA",
-                displayTitle: "JYESHTHA | HINDU CALENDAR",
-                description: "The peak of summer brings golden warmth and abundant nature's bounty.",
-                briefDescription: "The peak of summer brings golden warmth and abundant nature's bounty.",
-                price: "Rs. 10,000.00",
-                image: "img/jyeshtha.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Summer Abundance",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            ashadh: {
-                title: "ASHADH",
-                displayTitle: "ASHADH | HINDU CALENDAR",
-                description: "Monsoon clouds gather, bringing life-giving rains and lush greenery to the land.",
-                briefDescription: "Monsoon clouds gather, bringing life-giving rains and lush greenery to the land.",
-                price: "Rs. 10,000.00",
-                image: "img/ashadh.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Monsoon Beginning",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            shrawan: {
-                title: "SHRAWAN",
-                displayTitle: "SHRAWAN | HINDU CALENDAR",
-                description: "Sacred month of monsoon, when nature is at its most vibrant and fresh.",
-                briefDescription: "Sacred month of monsoon, when nature is at its most vibrant and fresh.",
-                price: "Rs. 10,000.00",
-                image: "img/shrawan.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Monsoon Peak",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            bhadrapada: {
-                title: "BHADRAPADA",
-                displayTitle: "BHADRAPADA | HINDU CALENDAR",
-                description: "Late monsoon beauty with lush landscapes and gentle rain showers.",
-                briefDescription: "Late monsoon beauty with lush landscapes and gentle rain showers.",
-                price: "Rs. 10,000.00",
-                image: "img/bhadrapad.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Late Monsoon",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            ashwin: {
-                title: "ASHWIN",
-                displayTitle: "ASHWIN | HINDU CALENDAR",
-                description: "Festive autumn month bringing celebrations and harvest abundance.",
-                briefDescription: "Festive autumn month bringing celebrations and harvest abundance.",
-                price: "Rs. 10,000.00",
-                image: "img/ashwin.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Autumn Festival",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            karthik: {
-                title: "KARTHIK",
-                displayTitle: "KARTHIK | HINDU CALENDAR",
-                description: "Month of lights and lamps, celebrating joy and spiritual awakening.",
-                briefDescription: "Month of lights and lamps, celebrating joy and spiritual awakening.",
-                price: "Rs. 10,000.00",
-                image: "img/karthik.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Festival of Lights",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            margashirsha: {
-                title: "MARGASHIRSHA",
-                displayTitle: "MARGASHIRSHA | HINDU CALENDAR",
-                description: "Pleasant winter begins with cool breezes and serene natural beauty.",
-                briefDescription: "Pleasant winter begins with cool breezes and serene natural beauty.",
-                price: "Rs. 10,000.00",
-                image: "img/margashirsha.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Early Winter",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            pausha: {
-                title: "PAUSHA",
-                displayTitle: "PAUSHA | HINDU CALENDAR",
-                description: "Heart of winter brings crisp mornings and peaceful, misty landscapes.",
-                briefDescription: "Heart of winter brings crisp mornings and peaceful, misty landscapes.",
-                price: "Rs. 10,000.00",
-                image: "img/paush.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Deep Winter",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            magh: {
-                title: "MAGH",
-                displayTitle: "MAGH | HINDU CALENDAR",
-                description: "Sacred winter month of spiritual gatherings and holy celebrations.",
-                briefDescription: "Sacred winter month of spiritual gatherings and holy celebrations.",
-                price: "Rs. 10,000.00",
-                image: "img/magh.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Sacred Winter",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
-            falgun: {
-                title: "FALGUN",
-                displayTitle: "FALGUN | HINDU CALENDAR",
-                description: "Spring's arrival brings colorful festivities and nature's renewal.",
-                briefDescription: "Spring's arrival brings colorful festivities and nature's renewal.",
-                price: "Rs. 10,000.00",
-                image: "img/falgun.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10\" × 12\"",
-                orientation: "Portrait",
-                subject: "Spring Festival",
-                category: "hindu-calendar",
-                series: "Hindu Calendar"
-            },
+  // Gallery
+  var cur = 0, main = document.getElementById('main-img');
+  function show(i) {
+    cur = (i + photos.length) % photos.length;
+    main.src = photos[cur];
+    root.querySelectorAll('.thumbs button').forEach(function (b, j) { if (j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  root.addEventListener('click', function (e) {
+    var t = e.target.closest('button'); if (!t) return;
+    if (t.hasAttribute('data-i')) show(+t.getAttribute('data-i'));
+    else if (t.classList.contains('prev')) show(cur - 1);
+    else if (t.classList.contains('next')) show(cur + 1);
+  });
 
-            /* === A4 PAPER PAINTINGS === */
-            bowl_of_health: {
-                title: "BOWL OF HEALTH",
-                displayTitle: "BOWL OF HEALTH | A4 ORIGINAL",
-                description: "Fresh fruits and vibrant colors celebrating nature's nutritious bounty.",
-                briefDescription: "Fresh fruits and vibrant colors celebrating nature's nutritious bounty.",
-                price: "Rs. 5,000.00",
-                image: "img/bowl_of_heath.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Still Life",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            garden_chai_wala: {
-                title: "GARDEN CHAI WALA",
-                displayTitle: "GARDEN CHAI WALA | A4 ORIGINAL",
-                description: "Traditional chai seller amid blooming garden flowers and greenery.",
-                briefDescription: "Traditional chai seller amid blooming garden flowers and greenery.",
-                price: "Rs. 5,000.00",
-                image: "img/garden_chai_wala.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Everyday Life",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            city_vibes: {
-                title: "CITY VIBES",
-                displayTitle: "CITY VIBES | A4 ORIGINAL",
-                description: "Urban landscape with buildings and streets captured in vibrant colors.",
-                briefDescription: "Urban landscape with buildings and streets captured in vibrant colors.",
-                price: "Rs. 5,000.00",
-                image: "img/city_vibes.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Cityscape",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            boat_journey: {
-                title: "BOAT JOURNEY",
-                displayTitle: "BOAT JOURNEY | A4 ORIGINAL",
-                description: "Serene boat sailing through calm waters under a tranquil sky.",
-                briefDescription: "Serene boat sailing through calm waters under a tranquil sky.",
-                price: "Rs. 5,000.00",
-                image: "img/boat_journey.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Boat & Water",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            just_u_n_me: {
-                title: "JUST YOU & ME",
-                displayTitle: "JUST YOU & ME | A4 ORIGINAL",
-                description: "Romantic moment captured with two figures in a beautiful setting.",
-                briefDescription: "Romantic moment captured with two figures in a beautiful setting.",
-                price: "Rs. 5,000.00",
-                image: "img/just_u_n_me.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Romance",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            sunset_birds_at_dusk: {
-                title: "BIRDS AT DUSK",
-                displayTitle: "BIRDS AT DUSK | A4 ORIGINAL",
-                description: "A flock of birds crossing a glowing pink and orange sky as the sun sinks into the sea. Part of the Sunset Series.",
-                briefDescription: "A flock of birds crossing a glowing pink and orange sky as the sun sinks into the sea.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-birds-at-dusk-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Birds & Sea",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            sunset_palm_sunset: {
-                title: "PALM SUNSET",
-                displayTitle: "PALM SUNSET | A4 ORIGINAL",
-                description: "Two palm trees silhouetted against purple clouds and a soft golden sun. Part of the Sunset Series.",
-                briefDescription: "Two palm trees silhouetted against purple clouds and a soft golden sun.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-palm-sunset-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Palms & Sea",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            sunset_golden_sea: {
-                title: "GOLDEN SEA",
-                displayTitle: "GOLDEN SEA | A4 ORIGINAL",
-                description: "A sky of warm yellow melting into a calm turquoise sea. Part of the Sunset Series.",
-                briefDescription: "A sky of warm yellow melting into a calm turquoise sea.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-golden-sea-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Golden Sea",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            sunset_fire_sky: {
-                title: "FIRE SKY",
-                displayTitle: "FIRE SKY | A4 ORIGINAL",
-                description: "Bright orange clouds and a blazing sun reflected across the water. Part of the Sunset Series.",
-                briefDescription: "Bright orange clouds and a blazing sun reflected across the water.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-fire-sky-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Fiery Sky",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            sunset_blue_hour: {
-                title: "BLUE HOUR",
-                displayTitle: "BLUE HOUR | A4 ORIGINAL",
-                description: "A deep blue sea with a red sun slipping below the horizon. Part of the Sunset Series.",
-                briefDescription: "A deep blue sea with a red sun slipping below the horizon.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-blue-hour-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Blue Hour",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            sunset_pink_horizon: {
-                title: "PINK HORIZON",
-                displayTitle: "PINK HORIZON | A4 ORIGINAL",
-                description: "Soft pink and blue pastels over a quiet sea, with birds resting on the water. Part of the Sunset Series.",
-                briefDescription: "Soft pink and blue pastels over a quiet sea, with birds resting on the water.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-pink-horizon-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Pastel Sea",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            sunset_heron_at_sunset: {
-                title: "HERON AT SUNSET",
-                displayTitle: "HERON AT SUNSET | A4 ORIGINAL",
-                description: "A heron wading through pink water under a warm evening sky. Part of the Sunset Series.",
-                briefDescription: "A heron wading through pink water under a warm evening sky.",
-                price: "Rs. 5,000.00",
-                image: "images/paintings/sunset-heron-at-sunset-1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Heron & Sky",
-                category: "a4",
-                series: "Sunset Series"
-            },
-            the_land: {
-                title: "THE LAND",
-                displayTitle: "THE LAND | A4 ORIGINAL",
-                description: "Expansive countryside landscape with rolling fields and open horizons.",
-                briefDescription: "Expansive countryside landscape with rolling fields and open horizons.",
-                price: "Rs. 5,000.00",
-                image: "img/land.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Countryside",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            summers_calling: {
-                title: "SUMMER'S CALLING",
-                displayTitle: "SUMMER'S CALLING | A4 ORIGINAL",
-                description: "Bright summer day inviting you to enjoy nature's warmth and beauty.",
-                briefDescription: "Bright summer day inviting you to enjoy nature's warmth and beauty.",
-                price: "Rs. 5,000.00",
-                image: "img/summers_calling.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Summer Landscape",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            to_build_a_home: {
-                title: "TO BUILD A HOME",
-                displayTitle: "TO BUILD A HOME | A4 ORIGINAL",
-                description: "Cozy house surrounded by nature, representing warmth and belonging.",
-                briefDescription: "Cozy house surrounded by nature, representing warmth and belonging.",
-                price: "Rs. 5,000.00",
-                image: "img/to_build_a_home.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Home & Nature",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            the_night_we_met: {
-                title: "THE NIGHT WE MET",
-                displayTitle: "THE NIGHT WE MET | A4 ORIGINAL",
-                description: "Magical evening scene capturing a special moment under starlight.",
-                briefDescription: "Magical evening scene capturing a special moment under starlight.",
-                price: "Rs. 5,000.00",
-                image: "img/night_we_met.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Evening Romance",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            soulmates: {
-                title: "SOULMATES",
-                displayTitle: "SOULMATES | A4 ORIGINAL",
-                description: "Two hearts intertwined in perfect harmony and eternal connection.",
-                briefDescription: "Two hearts intertwined in perfect harmony and eternal connection.",
-                price: "Rs. 5,000.00",
-                image: "img/soulmates.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Love",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            sunflower_field: {
-                title: "SUNFLOWER FIELD",
-                displayTitle: "SUNFLOWER FIELD | A4 ORIGINAL",
-                description: "Golden sunflowers swaying in the breeze under bright summer sun.",
-                briefDescription: "Golden sunflowers swaying in the breeze under bright summer sun.",
-                price: "Rs. 5,000.00",
-                image: "img/sunflower_field.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Flowers",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            golden_sunset: {
-                title: "GOLDEN SUNSET",
-                displayTitle: "GOLDEN SUNSET | A4 ORIGINAL",
-                description: "Warm golden hues painting the sky as day transitions to night.",
-                briefDescription: "Warm golden hues painting the sky as day transitions to night.",
-                price: "Rs. 5,000.00",
-                image: "img/golden_sunset_1_2.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Landscape",
-                subject: "Sunset",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            the_old_tree: {
-                title: "THE OLD TREE",
-                displayTitle: "THE OLD TREE | A4 ORIGINAL",
-                description: "Ancient tree standing tall, witness to countless seasons and stories.",
-                briefDescription: "Ancient tree standing tall, witness to countless seasons and stories.",
-                price: "Rs. 5,000.00",
-                image: "img/old_tree_1.jpg",
-                medium: "Acrylic on Paper",
-                size: "A4",
-                orientation: "Portrait",
-                subject: "Tree",
-                category: "a4",
-                series: "A4 Originals"
-            },
-            into_the_woods: {
-                title: "INTO THE WOODS",
-                displayTitle: "INTO THE WOODS | WALL PAINTING",
-                description: "A walk through a glowing forest after the rain, with trees in bright blues, reds and golds and warm lights shimmering on the wet path. Painted in bold, textured strokes.",
-                briefDescription: "A glowing forest after the rain, with warm lights shimmering on the wet path.",
-                price: "Rs. 7,500.00",
-                image: "images/paintings/into-the-woods-1.jpg",
-                medium: "Acrylic on Canvas",
-                size: "Canvas",
-                orientation: "Square",
-                subject: "Forest",
-                category: "wall",
-                series: "Wall Paintings"
-            },
-            dancing_peacock: {
-                title: "DANCING PEACOCK",
-                displayTitle: "DANCING PEACOCK | ROUND CANVAS ORIGINAL",
-                description: "A proud peacock in shimmering blues and greens, glowing against a fiery red sky of feathers. Painted with thick, textured strokes that catch the light.",
-                briefDescription: "A proud peacock in shimmering blues and greens, glowing against a fiery red sky of feathers.",
-                price: "Rs. 3,500.00",
-                image: "images/paintings/dancing-peacock-1.jpg",
-                medium: "Acrylic on Canvas",
-                size: "Round canvas",
-                orientation: "Round",
-                subject: "Peacock",
-                category: "round",
-                series: "Round Canvas Originals"
-            },
-            morning_at_the_lotus_pond: {
-                title: "MORNING AT THE LOTUS POND",
-                displayTitle: "MORNING AT THE LOTUS POND | ROUND CANVAS ORIGINAL",
-                description: "Pink lotuses opening to the first light, floating on a calm, colourful pond. Photographed beside the real lotus pond that inspired it.",
-                briefDescription: "Pink lotuses opening to the first light, floating on a calm, colourful pond.",
-                price: "Rs. 3,000.00",
-                image: "images/paintings/morning-at-the-lotus-pond-1.jpg",
-                medium: "Acrylic on Canvas",
-                size: "10 inch round canvas",
-                orientation: "Round",
-                subject: "Lotus",
-                category: "round",
-                series: "Round Canvas Originals"
-            }
-        };
+  // Wishlist
+  var wb = document.getElementById('wish-btn');
+  function wishState() {
+    var on = wishlist.isInWishlist(p.id);
+    wb.setAttribute('aria-pressed', on ? 'true' : 'false');
+    wb.textContent = on ? 'In your wishlist ♥' : 'Add to wishlist';
+  }
+  wb.addEventListener('click', function () {
+    if (wishlist.isInWishlist(p.id)) { wishlist.removeItem(p.id); HART.toast('Removed from your wishlist'); }
+    else { wishlist.addItem({ id: p.id, name: p.name, price: p.price, image: p.image }); HART.toast(p.name + ' added to your wishlist'); }
+    wishState();
+  });
+  wishState();
 
-        // Cart and wishlist storage
-        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
-        let wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
-
-        // Real photos for this painting (js/photos.js): rebuild the thumbnails before the gallery starts
-        const photoId = new URLSearchParams(window.location.search).get('id');
-        const realPhotos = (window.HART_PHOTOS || {})[photoId];
-        // Trim the white paper margin around scanned paintings (Cloudinary e_trim)
-        Object.keys(paintings).forEach(k => { const u = paintings[k].image; if (u && u.indexOf('/upload/') > -1 && u.indexOf('e_trim') === -1) paintings[k].image = u.replace('/upload/', '/upload/e_trim:10/f_auto,q_auto/'); });
-        Object.keys(window.HART_PHOTOS || {}).forEach(k => { if (paintings[k]) paintings[k].image = window.HART_PHOTOS[k][0]; });
-        if (realPhotos && paintings[photoId]) {
-            document.querySelector('.thumbnail-list').innerHTML = realPhotos.map((src, i) =>
-                `<div class="thumbnail${i === 0 ? ' active' : ''}" data-index="${i}"><img src="${src}" alt="View ${i + 1}"></div>`).join('');
-        }
-
-        // Image gallery with zoom on hover
-        let currentImageIndex = 0;
-        const images = document.querySelectorAll('.thumbnail img');
-        const mainImage = document.getElementById('main-image');
-        const mainImageBox = document.querySelector('.main-image-box');
-        const thumbnails = document.querySelectorAll('.thumbnail');
-
-        // Zoom functionality - zoom only the part being hovered
-        mainImageBox.addEventListener('mousemove', (e) => {
-            const rect = mainImageBox.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            const xPercent = (x / rect.width) * 100;
-            const yPercent = (y / rect.height) * 100;
-            
-            mainImage.style.transformOrigin = `${xPercent}% ${yPercent}%`;
-            mainImage.style.transform = 'scale(3)';
-        });
-
-        mainImageBox.addEventListener('mouseleave', () => {
-            mainImage.style.transform = 'scale(1)';
-        });
-
-        thumbnails.forEach((thumb, index) => {
-            thumb.addEventListener('click', () => {
-                currentImageIndex = index;
-                updateMainImage();
-            });
-        });
-
-        document.querySelector('.nav-arrow.prev').addEventListener('click', () => {
-            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-            updateMainImage();
-        });
-
-        document.querySelector('.nav-arrow.next').addEventListener('click', () => {
-            currentImageIndex = (currentImageIndex + 1) % images.length;
-            updateMainImage();
-        });
-
-        function updateMainImage() {
-            mainImage.src = images[currentImageIndex].src;
-            thumbnails.forEach(t => t.classList.remove('active'));
-            thumbnails[currentImageIndex].classList.add('active');
-        }
-
-        // Load painting data from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const paintingId = urlParams.get('id');
-
-        if (paintingId && paintings[paintingId]) {
-            const painting = paintings[paintingId];
-            document.getElementById('product-title').textContent = painting.displayTitle || painting.title;
-            document.getElementById('breadcrumb-title').textContent = painting.title;
-            document.querySelector('.brief-description').textContent = painting.briefDescription;
-            document.querySelector('.full-description-text').textContent = painting.description;
-            document.getElementById('product-price').textContent = painting.price;
-            if ((window.HART_SOLD || []).indexOf(paintingId) > -1) {
-                const priceEl = document.getElementById('product-price');
-                priceEl.innerHTML = '<span style="text-decoration: line-through; opacity: .6">' + painting.price + '</span> <span style="display:inline-block; margin-left:10px; padding:4px 12px; border-radius:999px; background:#3E3226; color:#fff; font-size:15px; vertical-align:middle">Sold</span>';
-                const buy = document.querySelector('.add-to-cart-btn');
-                buy.textContent = 'Sold'; buy.disabled = true; buy.style.opacity = '.55'; buy.style.cursor = 'not-allowed';
-                buy.addEventListener('click', e => e.stopImmediatePropagation(), true);
-            }
-            document.getElementById('spec-medium-top').textContent = painting.medium;
-            document.getElementById('spec-size-top').textContent = painting.size;
-            document.getElementById('spec-orientation-top').textContent = painting.orientation || '';
-
-            // Update all images (same image in all thumbnails for now)
-            mainImage.src = painting.image;
-            if (!realPhotos) images.forEach(img => img.src = painting.image);
-            
-            document.title = painting.title + ' - H Art Store';
-
-            // Load recommended paintings (same category, excluding current)
-            loadRecommendedPaintings(paintingId, painting.category);
-        }
-
-        // Read more functionality
-        document.getElementById('read-more-btn').addEventListener('click', function() {
-            const briefDesc = document.querySelector('.brief-description');
-            const fullDesc = document.querySelector('.full-description-text');
-            const btn = this;
-            
-            if (fullDesc.style.display === 'none') {
-                briefDesc.style.display = 'none';
-                fullDesc.style.display = 'block';
-                btn.textContent = 'Read less';
-            } else {
-                briefDesc.style.display = 'block';
-                fullDesc.style.display = 'none';
-                btn.textContent = 'Read more';
-            }
-        });
-
-        // Add to cart functionality
-        document.querySelector('.add-to-cart-btn').addEventListener('click', () => {
-            if (paintingId && paintings[paintingId]) {
-                const painting = paintings[paintingId];
-                
-                const cartItem = {
-                    id: paintingId,
-                    title: painting.title,
-                    price: painting.price,
-                    image: painting.image,
-                    quantity: 1
-                };
-                
-                const existingIndex = cart.findIndex(item => item.id === paintingId);
-                if (existingIndex >= 0) {
-                    cart[existingIndex].quantity += 1;
-                } else {
-                    cart.push(cartItem);
-                }
-                localStorage.setItem('cart', JSON.stringify(cart));
-
-                // Also save to the cart that cart.html and checkout read (artstore_cart)
-                const shopCart = JSON.parse(localStorage.getItem('artstore_cart') || '[]');
-                const shopItem = shopCart.find(item => item.id === paintingId);
-                if (shopItem) {
-                    shopItem.quantity += 1;
-                } else {
-                    shopCart.push({
-                        id: paintingId,
-                        name: painting.title.charAt(0) + painting.title.slice(1).toLowerCase(),
-                        price: parseInt(painting.price.replace(/\.\d+$/, '').replace(/[^\d]/g, ''), 10),
-                        image: painting.image,
-                        quantity: 1
-                    });
-                }
-                localStorage.setItem('artstore_cart', JSON.stringify(shopCart));
-                
-                // Also add to wishlist
-                if (!wishlist.includes(paintingId)) {
-                    wishlist.push(paintingId);
-                    localStorage.setItem('wishlist', JSON.stringify(wishlist));
-                    document.querySelector('.wishlist-btn').classList.add('active');
-                    document.querySelector('.wishlist-btn svg').setAttribute('fill', 'currentColor');
-                }
-                
-                alert('Added to cart and wishlist! ✓');
-            }
-        });
-
-        // Wishlist functionality
-        const wishlistBtn = document.querySelector('.wishlist-btn');
-        
-        // Check if already in wishlist
-        if (paintingId && wishlist.includes(paintingId)) {
-            wishlistBtn.classList.add('active');
-            wishlistBtn.querySelector('svg').setAttribute('fill', 'currentColor');
-        }
-        
-        wishlistBtn.addEventListener('click', () => {
-            if (!paintingId) return;
-            
-            wishlistBtn.classList.toggle('active');
-            const isActive = wishlistBtn.classList.contains('active');
-            
-            if (isActive) {
-                if (!wishlist.includes(paintingId)) {
-                    wishlist.push(paintingId);
-                }
-                wishlistBtn.querySelector('svg').setAttribute('fill', 'currentColor');
-                alert('Added to wishlist! ♥');
-            } else {
-                wishlist = wishlist.filter(id => id !== paintingId);
-                wishlistBtn.querySelector('svg').setAttribute('fill', 'none');
-                alert('Removed from wishlist!');
-            }
-            
-            localStorage.setItem('wishlist', JSON.stringify(wishlist));
-        });
-
-        // Load recommended paintings - 3 RANDOM from same category
-        function loadRecommendedPaintings(currentId, category) {
-            const grid = document.querySelector('.recommended-section .product-grid');
-            const section = document.querySelector('.recommended-section');
-            const subtitle = document.getElementById('recommended-subtitle');
-
-            if (subtitle) {
-                if (category === 'hindu-calendar') {
-                    subtitle.textContent = 'Explore more paintings from our Hindu Calendar collection';
-                } else if (category === 'a4') {
-                    subtitle.textContent = 'Explore more original A4 paintings from this collection';
-                } else {
-                    subtitle.textContent = 'Explore more original paintings';
-                }
-            }
-
-            // All paintings from same category, excluding current
-            let pool = Object.entries(paintings)
-                .filter(([id, painting]) => id !== currentId && painting.category === category);
-
-            if (pool.length === 0) {
-                section.style.display = 'none';
-                return;
-            }
-
-            // Shuffle and pick 3 random
-            pool.sort(() => Math.random() - 0.5);
-            const recommended = pool.slice(0, 3);
-
-            section.style.display = 'block';
-            grid.innerHTML = '';
-
-            recommended.forEach(([id, painting]) => {
-                const card = `
-                    <a href="painting.html?id=${id}" style="text-decoration: none; color: inherit;">
-                        <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease; cursor: pointer;">
-                            <div style="height: 250px; overflow: hidden; background: #f5f5f5; display: flex; align-items: center; justify-content: center; padding: 0.5cm;">
-                                <img src="${painting.image}" alt="${painting.title}" style="max-width: 100%; max-height: 100%; object-fit: contain;">
-                            </div>
-                            <div style="padding: 1.5rem; text-align: center;">
-                                <h3 style="color: #2c2c2c; font-size: 1.1rem; margin-bottom: 0.5rem; font-weight: 600;">${painting.displayTitle || painting.title}</h3>
-                                <p style="color: #888; font-size: 0.85rem; margin-bottom: 0.5rem;">${painting.size}</p>
-                                <p style="color: #c9b5a0; font-weight: bold; font-size: 1.1rem;">${painting.price}</p>
-                            </div>
-                        </div>
-                    </a>
-                `;
-                grid.innerHTML += card;
-            });
-        }
-    </script>
+  // You may also like: same section first, then the same category
+  var pool = cat.items ? cat.items.filter(function (x) { return x.id !== p.id; }) : [];
+  pool.sort(function (a, b) { return (b.sub === p.sub) - (a.sub === p.sub) || (a.sold - b.sold); });
+  var rel = pool.slice(0, 4);
+  if (rel.length) {
+    document.getElementById('related').hidden = false;
+    document.getElementById('related-grid').innerHTML = rel.map(function (x) {
+      return '<article class="coll-card"><a class="coll-img" href="' + x.link + '"><img src="' + HART.img(x.image, 600) + '" alt="' + E(x.name) + '" loading="lazy">' + HART.soldTag(x) + '</a>' +
+        '<h2><a href="' + x.link + '">' + E(x.name) + '</a></h2><p class="coll-price' + (x.sold ? ' sold' : '') + '">' + HART.rupees(x.price) + '</p>' + HART.buyBtn(x, 'coll-add') + '</article>';
+    }).join('');
+  }
+});
+</script>
 </body>
 </html>

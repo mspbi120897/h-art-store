@@ -49,11 +49,9 @@
 </footer>
 
 <script src="js/cart.js"></script>
-<script src="js/photos.js"></script>
-<script src="js/sold.js"></script>
 <script src="js/catalog.js"></script>
 <script>
-(function () {
+HART.ready(function () {
   var E = HART.esc, root = document.getElementById('order-root'), C = window.HART_CONTACT || {};
   var items = cart.getItems();
   if (!items.length) {
@@ -69,7 +67,7 @@
     '<div class="order-layout"><div>' +
       '<section class="how"><h2>How ordering works</h2><ol>' +
         '<li>Fill in your details below.</li>' +
-        '<li>Send me your order on ' + (C.whatsapp ? 'WhatsApp or Instagram' : 'Instagram') + '. Your order details are ready to paste.</li>' +
+        (C.orderKey ? '<li>Tap "Place my order". Your order comes straight to me.</li>' : '<li>Send me your order on ' + (C.whatsapp ? 'WhatsApp or Instagram' : 'Instagram') + '. Your order details are ready to paste.</li>') +
         '<li>I\'ll reply to confirm availability and delivery, and share how to pay by UPI.</li>' +
       '</ol></section>' +
       '<form id="order-form" novalidate><div class="form-grid">' +
@@ -80,7 +78,8 @@
         '<div class="field full"><label for="f-address">Delivery address</label><textarea id="f-address" name="address" autocomplete="street-address" required></textarea><span class="err" id="e-address">Please add your delivery address.</span></div>' +
         field('city', 'City and state', 'text', 'address-level2', true) +
         '<div class="field full"><label for="f-note">Note for me <span>(optional)</span></label><textarea id="f-note" name="note" placeholder="A gift message, a date you need it by, or anything else"></textarea></div>' +
-      '</div><div class="btn-row" style="margin-top:22px"><button type="submit" class="btn">Prepare my order</button></div></form>' +
+      '</div><div class="btn-row" style="margin-top:22px"><button type="submit" class="btn">' + (C.orderKey ? 'Place my order' : 'Prepare my order') + '</button></div>' +
+        '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true"></form>' +
       '<section class="send-box" id="send-box" aria-live="polite"></section>' +
     '</div>' +
     '<aside class="summary" aria-label="Order summary"><h2>Your order</h2><div class="mini-lines">' + lines + '</div>' +
@@ -133,34 +132,75 @@
     try { localStorage.setItem('hart_last_order', JSON.stringify({ text: text, at: new Date().toISOString() })); } catch (err) {}
 
     var box = document.getElementById('send-box');
-    box.innerHTML = '<h2>Your order is ready to send</h2>' +
-      '<p>Copy your order details, then send them to me. I usually reply within a day.</p>' +
-      '<pre id="order-text"></pre>' +
-      '<div class="btn-row">' +
-        '<button type="button" class="btn" id="copy-btn">Copy order details</button>' +
-        (C.whatsapp ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(text) + '">Send on WhatsApp</a>' : '') +
-        '<a class="btn btn-outline" target="_blank" rel="noopener" href="https://ig.me/m/' + (C.instagram || 'harshitak_art') + '">Send on Instagram</a>' +
-      '</div>' +
-      '<p class="note" style="color:var(--muted);font-size:14px">On Instagram, paste your order details into the chat. Your cart stays saved until you clear it. <button type="button" class="remove" id="clear-btn">Clear my cart</button></p>';
-    document.getElementById('order-text').textContent = text;
-    box.classList.add('show');
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var submitBtn = form.querySelector('button[type=submit]');
 
-    document.getElementById('copy-btn').addEventListener('click', function () {
-      var b = this;
-      function done() { b.textContent = 'Copied'; HART.toast('Order details copied'); setTimeout(function () { b.textContent = 'Copy order details'; }, 2500); }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-      function fallback() {
-        var r = document.createRange(); r.selectNodeContents(document.getElementById('order-text'));
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        try { document.execCommand('copy'); done(); } catch (err) { HART.toast('Select the text above and copy it'); }
-      }
-    });
-    document.getElementById('clear-btn').addEventListener('click', function () {
-      cart.clearCart(); HART.toast('Cart cleared'); setTimeout(function () { location.href = 'index.html'; }, 900);
+    function contactButtons(primary) {
+      return (C.whatsapp ? '<a class="btn' + (primary ? '' : ' btn-outline') + '" target="_blank" rel="noopener" href="https://wa.me/' + C.whatsapp + '?text=' + encodeURIComponent(text) + '">Send on WhatsApp</a>' : '') +
+        '<a class="btn btn-outline" target="_blank" rel="noopener" href="https://ig.me/m/' + (C.instagram || 'harshitak_art') + '">' + (primary ? 'Send on Instagram' : 'Message me on Instagram') + '</a>';
+    }
+
+    // Order sent by email: say thank you and empty the cart
+    function showSent() {
+      box.innerHTML = '<h2>Thank you, your order has been sent</h2>' +
+        '<p>I\'ll get back to you within a day by phone' + (v.email ? ' or email' : '') + ' to confirm your order, delivery and how to pay by UPI.</p>' +
+        '<pre id="order-text"></pre>' +
+        '<p class="note" style="color:var(--muted);font-size:14px">Want a quicker reply? You can also message me.</p>' +
+        '<div class="btn-row">' + contactButtons(false) + '<a class="btn" href="index.html">Back to the homepage</a></div>';
+      document.getElementById('order-text').textContent = text;
+      box.classList.add('show');
+      form.hidden = true;
+      cart.clearCart();
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // Order not sent automatically: let the buyer copy it and message me
+    function showManual(failed) {
+      box.innerHTML = '<h2>' + (failed ? 'Please send your order to me' : 'Your order is ready to send') + '</h2>' +
+        '<p>' + (failed ? 'Your order couldn\'t be sent automatically just now. Copy the details below and send them to me, and I\'ll reply within a day.' : 'Copy your order details, then send them to me. I usually reply within a day.') + '</p>' +
+        '<pre id="order-text"></pre>' +
+        '<div class="btn-row"><button type="button" class="btn" id="copy-btn">Copy order details</button>' + contactButtons(true) + '</div>' +
+        '<p class="note" style="color:var(--muted);font-size:14px">On Instagram, paste your order details into the chat. Your cart stays saved until you clear it. <button type="button" class="remove" id="clear-btn">Clear my cart</button></p>';
+      document.getElementById('order-text').textContent = text;
+      box.classList.add('show');
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      document.getElementById('copy-btn').addEventListener('click', function () {
+        var b = this;
+        function done() { b.textContent = 'Copied'; HART.toast('Order details copied'); setTimeout(function () { b.textContent = 'Copy order details'; }, 2500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+        function fallback() {
+          var r = document.createRange(); r.selectNodeContents(document.getElementById('order-text'));
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+          try { document.execCommand('copy'); done(); } catch (err) { HART.toast('Select the text above and copy it'); }
+        }
+      });
+      document.getElementById('clear-btn').addEventListener('click', function () {
+        cart.clearCart(); HART.toast('Cart cleared'); setTimeout(function () { location.href = 'index.html'; }, 900);
+      });
+    }
+
+    if (!C.orderKey) { showManual(false); return; }
+    if (form.elements.botcheck && form.elements.botcheck.checked) return;
+    submitBtn.disabled = true; submitBtn.textContent = 'Sending your order…';
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: C.orderKey,
+        subject: 'New order from ' + v.name + ' — ' + HART.rupees(cart.getTotal()),
+        from_name: 'H Art Store website',
+        name: v.name, email: v.email || undefined, replyto: v.email || undefined, phone: v.phone,
+        message: text
+      })
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res && res.success) showSent(); else throw new Error((res && res.message) || 'not sent');
+    }).catch(function (err) {
+      console.error('Order email failed', err);
+      submitBtn.disabled = false; submitBtn.textContent = 'Place my order';
+      showManual(true);
     });
   });
-})();
+});
 </script>
 </body>
 </html>

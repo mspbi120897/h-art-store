@@ -73,11 +73,9 @@
 </footer>
 
 <script src="js/cart.js"></script>
-<script src="js/photos.js"></script>
-<script src="js/sold.js"></script>
 <script src="js/catalog.js"></script>
 <script>
-(function () {
+HART.ready(function () {
   var E = HART.esc, PER_PAGE = 24;
   var q = new URLSearchParams(location.search);
   var cat = HART.categories.concat(HART.extra || []).filter(function (c) { return c.id === q.get('c'); })[0] || HART.categories[0];
@@ -149,7 +147,7 @@
     state.page = +b.getAttribute('data-page'); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
   });
   render();
-})();
+});
 </script>
 </body>
 </html>

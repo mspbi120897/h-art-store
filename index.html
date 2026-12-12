@@ -161,12 +161,10 @@
 </footer>
 
 <script src="js/cart.js"></script>
-<script src="js/photos.js"></script>
-<script src="js/sold.js"></script>
 <script src="js/catalog.js"></script>
 <script src="js/reviews.js"></script>
 <script>
-(function () {
+HART.ready(function () {
   var E = HART.esc;
   // Slider
   var imgs = document.querySelectorAll('#slider img'), dots = document.getElementById('dots'), cur = 0, timer;
@@ -185,6 +183,7 @@
 
   // New arrivals: one big + the rest listed
   var na = HART.newArrivals, f = na[0];
+  if (!f) { document.getElementById('new').hidden = true; } else {
   var html = '<article class="feature"><img src="' + HART.img(f.image, 700) + '" alt="' + E(f.name) + '">' +
     '<div class="feature-body"><span class="tag">Newest</span><h3>' + E(f.name) + '</h3><p class="lead" style="font-size:16px">' + E(f.brief) + '</p>' +
     '<p class="price">' + HART.rupees(f.price) + '</p><div class="btn-row" style="margin-top:4px">' + HART.buyBtn(f, 'btn') + '' +
@@ -195,6 +194,7 @@
   });
   html += '<a class="link-under" style="align-self:flex-start;margin-top:8px" href="category.html?c=stationery">See all art stationery</a></div>';
   document.getElementById('new-grid').innerHTML = html;
+  }
 
   // Categories
   document.getElementById('cat-grid').innerHTML = HART.categories.map(function (c) {
@@ -211,7 +211,7 @@
         (p ? '<img src="' + HART.img(p.image, 120) + '" alt="">' : '') + '<div><strong>' + E(r.name) + '</strong><br><span>' + (p ? 'bought ' + E(p.name) : E(r.place || '')) + '</span></div></figcaption></figure>';
     }).join('');
   }
-})();
+});
 </script>
 </body>
 </html>

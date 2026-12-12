@@ -65,8 +65,7 @@ class Cart {
 const cart = new Cart();
 
 // ---- Contact details ----
-// Fill in WhatsApp and email to show those buttons across the site.
-// whatsapp: country code + number, no + or spaces (for example 91XXXXXXXXXX)
+// These are defaults. The real values come from data/settings.json (edited in the admin page).
 window.HART_CONTACT = {
   instagram: 'harshitak_art',
   whatsapp: '',
@@ -81,6 +80,11 @@ window.HART_CONTACT = {
     document.querySelectorAll('[data-contact="email"]').forEach(function (a) {
       if (C.email) { a.href = 'mailto:' + C.email; a.hidden = false; }
     });
+    document.querySelectorAll('a[href^="https://ig.me/m/"], a[href^="https://www.instagram.com/"]').forEach(function (a) {
+      if (!C.instagram) return;
+      a.href = a.href.indexOf('ig.me') > -1 ? 'https://ig.me/m/' + C.instagram : 'https://www.instagram.com/' + C.instagram + '/';
+    });
   }
+  window.HART_fillContacts = function () { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
 })();
