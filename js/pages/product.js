@@ -17,7 +17,7 @@ HART.ready(function () {
   var photos = p.photos.length ? p.photos : [p.image];
   var facts = [];
   if (p.medium) facts.push(['Medium', p.medium]);
-  if (p.size) facts.push(['Size', p.size]);
+  if (p.size && !p.specs.length) facts.push(['Size', p.size]); // the specifications below show the size
   facts.push(['Category', p.sub]);
   if (p.collection) facts.push(['Collection', p.collection]);
   if (p.oneOfAKind) facts.push(['Edition', 'Original, one of a kind']);
@@ -53,6 +53,7 @@ HART.ready(function () {
         '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + E(f[0]) + '</dt><dd>' + E(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         '<div class="btn-row">' + actions + '</div>' +
         '<p class="small-note">' + E(ask) + ' <a class="link-under" href="https://ig.me/m/' + encodeURIComponent(ig) + '" target="_blank" rel="noopener noreferrer">Message me on Instagram</a></p>' +
+        (p.specs.length ? '<section class="specs" aria-labelledby="specs-h"><h2 id="specs-h">Specifications</h2><dl>' + p.specs.map(function (f) { return '<div><dt>' + E(f.label) + '</dt><dd>' + E(f.value) + '</dd></div>'; }).join('') + '</dl></section>' : '') +
         '<ul class="assure"><li>Pay by UPI after I confirm your order</li><li>Packed carefully by hand</li><li><a href="shipping-returns.html">Shipping &amp; returns</a></li></ul>' +
       '</div>' +
     '</div>' +

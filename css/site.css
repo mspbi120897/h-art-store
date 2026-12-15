@@ -381,6 +381,13 @@ button.is-sold, button.is-sold:hover { background: transparent; color: var(--mut
 .facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 600; text-align: right; }
 .product-info .btn-row { margin-top: 26px; }
 .product-info .small-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.specs { margin-top: 26px; }
+.specs h2 { font-family: var(--serif); font-weight: 500; font-size: 22px; color: var(--heading); }
+.specs dl { margin: 10px 0 0; border-top: 1px solid var(--line); }
+.specs dl > div { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.specs dt { color: var(--muted); }
+.specs dd { margin: 0; color: var(--ink); }
+@media (max-width: 480px) { .specs dl > div { grid-template-columns: 1fr; gap: 2px; } }
 .wish-btn[aria-pressed="true"] { background: var(--sand-2); }
 .related { margin-top: 72px; }
 .related h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; color: var(--heading); margin-bottom: 18px; }

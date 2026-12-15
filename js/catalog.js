@@ -62,6 +62,10 @@ window.HART.extra = [{ id: 'gifts', name: 'Gifts', desc: 'Thoughtful hand-painte
         sub: r.category || '', cat: cat, collection: r.collection || '',
         note: r.short_note || '', brief: r.description || '', description: r.description || '',
         medium: r.medium || '', size: r.size || '',
+        // Product specifications (label and value), e.g. paper, pages and binding for stationery
+        specs: (Array.isArray(r.specs) ? r.specs : []).map(function (x) {
+          return x && { label: String(x.label || '').trim(), value: String(x.value || '').trim() };
+        }).filter(function (x) { return x && x.label && x.value; }),
         photos: photos, image: photos[0] || def.placeholder, hasPhoto: photos.length > 0,
         sold: !!r.sold, soon: !!r.coming_soon, isNew: !!r.new_arrival, hidden: !!r.hide,
         oneOfAKind: H.oneOfAKind.indexOf(r.category) > -1,
