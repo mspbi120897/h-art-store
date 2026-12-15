@@ -16,8 +16,8 @@ window.HART = {
     { id: 'collections', name: 'Collections', desc: 'Series of paintings that belong together. Collect one, or the whole set.',
       image: 'images/paintings/sunset-series-group.jpg', placeholder: 'img/wall.svg',
       subs: [] /* filled from each product's "collection" */ },
-    { id: 'stationery', name: 'Art Stationery', desc: 'Calendars, notepads, notebooks, journals and bookmarks with my art on them. Hand-painted bookmarks are originals, each one of a kind.',
-      image: 'img/stationery.svg', placeholder: 'img/stationery.svg',
+    { id: 'stationery', name: 'Art Stationery', desc: 'Calendars, notepads, notebooks, journals and bookmarks with my paintings on them. Hand-painted bookmarks are originals, each one of a kind.',
+      image: 'images/products/stationery/art-stationery-notebooks.jpg', placeholder: 'img/stationery.svg',
       subs: ['Calendars', 'Notepads', 'Notebooks', 'Journals', 'Printed Bookmarks', 'Hand-Painted Bookmarks'] },
     { id: 'prints', name: 'Art Prints', desc: 'Quality prints of my favourite paintings, for every wall and budget.',
       image: 'img/prints.svg', placeholder: 'img/prints.svg', subs: ['Art Prints'] },
@@ -172,7 +172,7 @@ window.HART.extra = [{ id: 'gifts', name: 'Gifts', desc: 'Thoughtful hand-painte
     var E = HART.esc, h = opts.h || 'h2', alt = p.photos && p.photos[1];
     var price = p.soon ? 'Coming soon' : HART.rupees(p.price);
     return '<article class="coll-card"><div class="coll-media">' +
-      '<a class="coll-img' + (alt ? ' has-alt' : '') + '" href="' + E(p.link) + '"><img src="' + HART.img(p.image, 600) + '" alt="' + E(p.name) + '" loading="lazy">' +
+      '<a class="coll-img' + (alt ? ' has-alt' : '') + (p.sub === 'Calendars' ? ' contain' : '') + '" href="' + E(p.link) + '"><img src="' + HART.img(p.image, 600) + '" alt="' + E(p.name) + '" loading="lazy">' +
         HART.soldTag(p) + (alt ? '<img class="alt" src="' + HART.img(alt, 600) + '" alt="" loading="lazy">' : '') + '</a>' +
       HART.heart(p) + '</div>' +
       (opts.sub ? '<p class="coll-sub">' + E(p.collection || p.sub) + '</p>' : '') +
