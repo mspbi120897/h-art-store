@@ -17,7 +17,7 @@ window.HART = {
       image: 'images/paintings/sunset-series-group.jpg', placeholder: 'img/wall.svg',
       subs: [] /* filled from each product's "collection" */ },
     { id: 'stationery', name: 'Art Stationery', desc: 'Calendars, notepads, notebooks, journals and bookmarks with my paintings on them. Hand-painted bookmarks are originals, each one of a kind.',
-      image: 'images/products/stationery/art-stationery-notebooks.jpg', placeholder: 'img/stationery.svg',
+      image: 'images/products/stationery/art-stationery-table.jpg', placeholder: 'img/stationery.svg',
       subs: ['Calendars', 'Notepads', 'Notebooks', 'Journals', 'Printed Bookmarks', 'Hand-Painted Bookmarks'] },
     { id: 'prints', name: 'Art Prints', desc: 'Quality prints of my favourite paintings, for every wall and budget.',
       image: 'img/prints.svg', placeholder: 'img/prints.svg', subs: ['Art Prints'] },
@@ -62,6 +62,10 @@ window.HART.extra = [{ id: 'gifts', name: 'Gifts', desc: 'Thoughtful hand-painte
         sub: r.category || '', cat: cat, collection: r.collection || '',
         note: r.short_note || '', brief: r.description || '', description: r.description || '',
         medium: r.medium || '', size: r.size || '',
+        // Product specifications (label and value), e.g. paper, pages and binding for stationery
+        specs: (Array.isArray(r.specs) ? r.specs : []).map(function (x) {
+          return x && { label: String(x.label || '').trim(), value: String(x.value || '').trim() };
+        }).filter(function (x) { return x && x.label && x.value; }),
         photos: photos, image: photos[0] || def.placeholder, hasPhoto: photos.length > 0,
         sold: !!r.sold, soon: !!r.coming_soon, isNew: !!r.new_arrival, hidden: !!r.hide,
         oneOfAKind: H.oneOfAKind.indexOf(r.category) > -1,

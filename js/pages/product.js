@@ -17,7 +17,7 @@ HART.ready(function () {
   var photos = p.photos.length ? p.photos : [p.image];
   var facts = [];
   if (p.medium) facts.push(['Medium', p.medium]);
-  if (p.size) facts.push(['Size', p.size]);
+  if (p.size && !p.specs.length) facts.push(['Size', p.size]); // the specifications below show the size
   facts.push(['Category', p.sub]);
   if (p.collection) facts.push(['Collection', p.collection]);
   if (p.oneOfAKind) facts.push(['Edition', 'Original, one of a kind']);
@@ -53,6 +53,7 @@ HART.ready(function () {
         '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + E(f[0]) + '</dt><dd>' + E(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
         '<div class="btn-row">' + actions + '</div>' +
         '<p class="small-note">' + E(ask) + ' <a class="link-under" href="https://ig.me/m/' + encodeURIComponent(ig) + '" target="_blank" rel="noopener noreferrer">Message me on Instagram</a></p>' +
+        (p.specs.length ? '<section class="specs" aria-labelledby="specs-h"><h2 id="specs-h">Specifications</h2><dl>' + p.specs.map(function (f) { return '<div><dt>' + E(f.label) + '</dt><dd>' + E(f.value) + '</dd></div>'; }).join('') + '</dl></section>' : '') +
         '<ul class="assure"><li>Pay by UPI after I confirm your order</li><li>Packed carefully by hand</li><li><a href="shipping-returns.html">Shipping &amp; returns</a></li></ul>' +
       '</div>' +
     '</div>' +
@@ -60,10 +61,34 @@ HART.ready(function () {
 
   // Gallery
   var cur = 0, main = document.getElementById('main-img');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, swapT;
   function show(i) {
     cur = (i + photos.length) % photos.length;
-    main.src = photos[cur];
+    var src = photos[cur];
     root.querySelectorAll('.thumbs button').forEach(function (b, j) { if (j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (calm) { main.src = src; return; }
+    // Gentle cross-fade: fade out, swap the photo, fade back in once it has loaded
+    clearTimeout(swapT);
+    main.classList.add('swapping');
+    swapT = setTimeout(function () {
+      main.onload = main.onerror = function () { main.classList.remove('swapping'); };
+      main.src = src;
+      if (main.complete) main.classList.remove('swapping');
+    }, 180);
+  }
+  // Swipe between photos on phones
+  var gm = root.querySelector('.gallery-main'), sx = null, sy = 0;
+  if (photos.length > 1 && gm) {
+    gm.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    gm.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    });
+    gm.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
   }
   root.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;

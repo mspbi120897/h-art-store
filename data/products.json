@@ -488,16 +488,29 @@
     "medium": "",
     "size": "6 × 4 inches",
     "photos": [
-      "images/products/stationery/desk-calendar-2027-january.jpg",
-      "images/products/stationery/desk-calendar-2027-all-months.jpg",
-      "images/products/stationery/desk-calendar-2027-march.jpg",
-      "images/products/stationery/desk-calendar-2027-july.jpg",
-      "images/products/stationery/desk-calendar-2027-december.jpg"
+      "images/products/stationery/desk-calendar-2027-desk.jpg",
+      "images/products/stationery/desk-calendar-2027-months.jpg",
+      "images/products/stationery/desk-calendar-2027-march-sun.jpg",
+      "images/products/stationery/desk-calendar-2027-december-sun.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "6 × 4 in"
+      },
+      {
+        "label": "Pages",
+        "value": "Single leaf"
+      },
+      {
+        "label": "Paper",
+        "value": "SBS 300 GSM, matte lamination"
+      }
+    ]
   },
   {
     "id": "notebook_nurture_your_soul",
@@ -510,13 +523,45 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-nurture-your-soul-front.jpg",
-      "images/products/stationery/notebook-nurture-your-soul-back.jpg"
+      "images/products/stationery/notebook-nurture-your-soul-desk.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-photo.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-inside.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A5"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "100 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Ruled: light grey lines 9 mm apart, with a 0.5 in margin on the left and right"
+      },
+      {
+        "label": "Binding",
+        "value": "Perfect bound or gold wire-bound"
+      },
+      {
+        "label": "Corners",
+        "value": "Rounded"
+      }
+    ]
   },
   {
     "id": "notebook_breathe",
@@ -529,13 +574,43 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-breathe-front.jpg",
-      "images/products/stationery/notebook-breathe-back.jpg"
+      "images/products/stationery/notebook-breathe-desk.jpg",
+      "images/products/stationery/notebook-breathe-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A5"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "100 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Ruled: light grey lines 9 mm apart, with a 0.5 in margin on the left and right"
+      },
+      {
+        "label": "Binding",
+        "value": "Perfect bound or gold wire-bound"
+      },
+      {
+        "label": "Corners",
+        "value": "Rounded"
+      }
+    ]
   },
   {
     "id": "notebook_joy",
@@ -548,13 +623,43 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-joy-front.jpg",
-      "images/products/stationery/notebook-joy-back.jpg"
+      "images/products/stationery/notebook-joy-desk.jpg",
+      "images/products/stationery/notebook-joy-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A5"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "100 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Ruled: light grey lines 9 mm apart, with a 0.5 in margin on the left and right"
+      },
+      {
+        "label": "Binding",
+        "value": "Perfect bound or gold wire-bound"
+      },
+      {
+        "label": "Corners",
+        "value": "Rounded"
+      }
+    ]
   },
   {
     "id": "notebook_peace",
@@ -567,13 +672,43 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-peace-front.jpg",
-      "images/products/stationery/notebook-peace-back.jpg"
+      "images/products/stationery/notebook-peace-desk.jpg",
+      "images/products/stationery/notebook-peace-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A5"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "100 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Ruled: light grey lines 9 mm apart, with a 0.5 in margin on the left and right"
+      },
+      {
+        "label": "Binding",
+        "value": "Perfect bound or gold wire-bound"
+      },
+      {
+        "label": "Corners",
+        "value": "Rounded"
+      }
+    ]
   },
   {
     "id": "notebook_explore",
@@ -586,13 +721,43 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-explore-front.jpg",
-      "images/products/stationery/notebook-explore-back.jpg"
+      "images/products/stationery/notebook-explore-desk.jpg",
+      "images/products/stationery/notebook-explore-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A5"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "100 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Ruled: light grey lines 9 mm apart, with a 0.5 in margin on the left and right"
+      },
+      {
+        "label": "Binding",
+        "value": "Perfect bound or gold wire-bound"
+      },
+      {
+        "label": "Corners",
+        "value": "Rounded"
+      }
+    ]
   },
   {
     "id": "notepad_sunset_garden",
@@ -603,15 +768,43 @@
     "short_note": "\"Notes\" cover, painted by me",
     "description": "A notepad for to-do lists, quick notes and everyday thoughts, with my painting of a flower garden glowing under an orange sunset on the cover and a matching flower painting on the back.",
     "medium": "",
-    "size": "",
+    "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-sunset-garden-front.jpg",
-      "images/products/stationery/notepad-sunset-garden-back.jpg"
+      "images/products/stationery/notepad-sunset-garden-desk.jpg",
+      "images/products/stationery/notepad-sunset-garden-photo.jpg",
+      "images/products/stationery/notepad-sunset-garden-inside.jpg",
+      "images/products/stationery/notepad-sunset-garden-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A6"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "72 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Unruled"
+      },
+      {
+        "label": "Binding",
+        "value": "Top-side spiral (Wire-O)"
+      }
+    ]
   },
   {
     "id": "notepad_daisy_meadow",
@@ -622,15 +815,41 @@
     "short_note": "\"Notes\" cover, painted by me",
     "description": "A notepad for to-do lists, quick notes and everyday thoughts, with my painting of a meadow of white daisies under a blue summer sky on the cover and a matching flower painting on the back.",
     "medium": "",
-    "size": "",
+    "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-daisy-meadow-front.jpg",
-      "images/products/stationery/notepad-daisy-meadow-back.jpg"
+      "images/products/stationery/notepad-daisy-meadow-desk.jpg",
+      "images/products/stationery/notepad-daisy-meadow-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A6"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "72 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Unruled"
+      },
+      {
+        "label": "Binding",
+        "value": "Top-side spiral (Wire-O)"
+      }
+    ]
   },
   {
     "id": "notepad_lupine_lake",
@@ -641,15 +860,41 @@
     "short_note": "\"Notes\" cover, painted by me",
     "description": "A notepad for to-do lists, quick notes and everyday thoughts, with my painting of pink and purple lupines by a mountain lake on the cover and a matching flower painting on the back.",
     "medium": "",
-    "size": "",
+    "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-lupine-lake-front.jpg",
-      "images/products/stationery/notepad-lupine-lake-back.jpg"
+      "images/products/stationery/notepad-lupine-lake-desk.jpg",
+      "images/products/stationery/notepad-lupine-lake-back-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "A6"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "72 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Unruled"
+      },
+      {
+        "label": "Binding",
+        "value": "Top-side spiral (Wire-O)"
+      }
+    ]
   },
   {
     "id": "chaitra",
@@ -876,11 +1121,44 @@
     "short_note": "Undated yearly journal",
     "description": "An undated journal for the life you're living, the life you're dreaming of, and everything in between, so you can begin on any day of the year. Start by reflecting on your purpose (inspired by the Japanese idea of Ikigai), your life goals, the habits you're building and your own affirmations, then map out the year in the yearly planner. Each month opens with a blank page and a gentle quote, followed by notes pages, a gratitude page and a habit tracker. There's a mid-year check-in, a year in review, and Thoughts pages at the back to write, draw or dream.",
     "medium": "",
-    "size": "",
-    "photos": [],
+    "size": "6.25 × 9.25 inches",
+    "photos": [
+      "images/products/stationery/journal-live-a-little-more-desk.jpg",
+      "images/products/stationery/journal-live-a-little-more-daylight.jpg"
+    ],
     "sold": false,
     "coming_soon": false,
     "new_arrival": true,
-    "hide": false
+    "hide": false,
+    "specs": [
+      {
+        "label": "Size",
+        "value": "6.25 × 9.25 in"
+      },
+      {
+        "label": "Cover",
+        "value": "SBS 300 GSM, matte lamination"
+      },
+      {
+        "label": "Pages",
+        "value": "102 pages"
+      },
+      {
+        "label": "Inside paper",
+        "value": "120 GSM"
+      },
+      {
+        "label": "Page style",
+        "value": "Unruled, with custom printed design"
+      },
+      {
+        "label": "Binding",
+        "value": "Spiral Wire-O (gold)"
+      },
+      {
+        "label": "Corners",
+        "value": "Square"
+      }
+    ]
   }
 ]

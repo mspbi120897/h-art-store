@@ -77,6 +77,20 @@ content:
         label: Size
         description: e.g. A4, 12 × 16 inches, 6 × 4 inches
         type: string
+      - name: specs
+        label: Specifications
+        description: Optional rows shown in a table on the product page, e.g. Size A5, Pages 100 pages. Mostly for stationery.
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Name
+            description: e.g. Size, Cover, Pages, Binding
+            type: string
+          - name: value
+            label: Value
+            description: e.g. A5, SBS 300 GSM with matte lamination, 100 pages
+            type: string
       - name: sold
         label: Sold
         description: Tick when a buyer has paid. It then shows "Sold" and can't be ordered.
