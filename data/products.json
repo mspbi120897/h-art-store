@@ -523,9 +523,11 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-nurture-your-soul-table.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-front-table.jpg",
       "images/products/stationery/notebook-nurture-your-soul-pair-table.jpg",
-      "images/products/stationery/notebook-nurture-your-soul-inside-table.jpg"
+      "images/products/stationery/notebook-nurture-your-soul-open-table.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-back-table.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -573,8 +575,11 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-breathe-table.jpg",
-      "images/products/stationery/notebook-breathe-pair-table.jpg"
+      "images/products/stationery/notebook-breathe-front-table.jpg",
+      "images/products/stationery/notebook-breathe-pair-table.jpg",
+      "images/products/stationery/notebook-breathe-open-table.jpg",
+      "images/products/stationery/notebook-breathe-back-table.jpg",
+      "images/products/stationery/notebook-breathe-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -622,8 +627,11 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-joy-table.jpg",
-      "images/products/stationery/notebook-joy-pair-table.jpg"
+      "images/products/stationery/notebook-joy-front-table.jpg",
+      "images/products/stationery/notebook-joy-pair-table.jpg",
+      "images/products/stationery/notebook-joy-open-table.jpg",
+      "images/products/stationery/notebook-joy-back-table.jpg",
+      "images/products/stationery/notebook-joy-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -671,8 +679,11 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-peace-table.jpg",
-      "images/products/stationery/notebook-peace-pair-table.jpg"
+      "images/products/stationery/notebook-peace-front-table.jpg",
+      "images/products/stationery/notebook-peace-pair-table.jpg",
+      "images/products/stationery/notebook-peace-open-table.jpg",
+      "images/products/stationery/notebook-peace-back-table.jpg",
+      "images/products/stationery/notebook-peace-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -720,8 +731,11 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-explore-table.jpg",
-      "images/products/stationery/notebook-explore-pair-table.jpg"
+      "images/products/stationery/notebook-explore-front-table.jpg",
+      "images/products/stationery/notebook-explore-pair-table.jpg",
+      "images/products/stationery/notebook-explore-open-table.jpg",
+      "images/products/stationery/notebook-explore-back-table.jpg",
+      "images/products/stationery/notebook-explore-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -769,9 +783,11 @@
     "medium": "",
     "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-sunset-garden-table.jpg",
+      "images/products/stationery/notepad-sunset-garden-front-table.jpg",
       "images/products/stationery/notepad-sunset-garden-pair-table.jpg",
-      "images/products/stationery/notepad-sunset-garden-inside-table.jpg"
+      "images/products/stationery/notepad-sunset-garden-open-table.jpg",
+      "images/products/stationery/notepad-sunset-garden-back-table.jpg",
+      "images/products/stationery/notepad-sunset-garden-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -815,8 +831,11 @@
     "medium": "",
     "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-daisy-meadow-table.jpg",
-      "images/products/stationery/notepad-daisy-meadow-pair-table.jpg"
+      "images/products/stationery/notepad-daisy-meadow-front-table.jpg",
+      "images/products/stationery/notepad-daisy-meadow-pair-table.jpg",
+      "images/products/stationery/notepad-daisy-meadow-open-table.jpg",
+      "images/products/stationery/notepad-daisy-meadow-back-table.jpg",
+      "images/products/stationery/notepad-daisy-meadow-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -860,8 +879,11 @@
     "medium": "",
     "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-lupine-lake-table.jpg",
-      "images/products/stationery/notepad-lupine-lake-pair-table.jpg"
+      "images/products/stationery/notepad-lupine-lake-front-table.jpg",
+      "images/products/stationery/notepad-lupine-lake-pair-table.jpg",
+      "images/products/stationery/notepad-lupine-lake-open-table.jpg",
+      "images/products/stationery/notepad-lupine-lake-back-table.jpg",
+      "images/products/stationery/notepad-lupine-lake-angle-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
