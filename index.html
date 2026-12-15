@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
 <!-- /@head -->
+<link rel="stylesheet" href="css/studio.css">
 </head>
 <body>
 
@@ -44,14 +45,206 @@
 <main id="main">
   <h1 class="visually-hidden">H Art Store: original hand-painted art and art stationery by Harshita Kumrawat</h1>
 
-  <!-- Rotating paintings -->
-  <section class="slider-wrap" aria-roledescription="carousel" aria-label="Featured paintings">
-    <div class="slider" id="slider">
-      <div class="slide active"><img class="bg" src="images/paintings/a4-collection-1.jpg" alt=""><img class="fg" src="images/paintings/a4-collection-1.jpg" alt="A collection of original A4 paintings laid out on the grass"></div>
-      <div class="slide"><img class="bg" src="images/paintings/sunset-series-group.jpg" alt="" loading="lazy"><img class="fg" src="images/paintings/sunset-series-group.jpg" alt="The Sunset Series paintings together" loading="lazy"></div>
-      <div class="slide"><img class="bg" src="images/paintings/a4-collection-2.jpg" alt="" loading="lazy"><img class="fg" src="images/paintings/a4-collection-2.jpg" alt="More original A4 paintings" loading="lazy"></div>
+  <!-- Harshita's studio: one still room on one screen; every object opens its part of the shop.
+       Based on the layout Gemini made, with Harshita's own photos and the shop's real links. -->
+  <section class="h-studio-hero" aria-label="Harshita's studio. Each object in the room opens its part of the shop.">
+    <div class="h-studio-stage">
+      <svg class="h-studio-room-svg" viewBox="0 0 1200 720" role="img" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="warmGlow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#FFF2CC" flood-opacity="0.95" />
+            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#E6B85C" flood-opacity="0.85" />
+          </filter>
+        </defs>
+
+        <!-- Cream Walls & Warm Wood Floor -->
+        <rect x="0" y="0" width="1200" height="530" fill="#FAF5EB" />
+        <polygon points="0,0 130,65 130,530 0,610" fill="#F3ECE0" stroke="#3E3226" stroke-width="2.5" />
+        <polygon points="1200,0 1070,65 1070,530 1200,610" fill="#F3ECE0" stroke="#3E3226" stroke-width="2.5" />
+        <polygon points="0,0 1200,0 1070,65 130,65" fill="#F6EFE2" stroke="#3E3226" stroke-width="2" />
+        <polygon points="0,610 130,530 1070,530 1200,610 1200,720 0,720" fill="#D8B68C" stroke="#3E3226" stroke-width="2.5" />
+
+        <!-- Floorboard lines -->
+        <g stroke="#7D6449" stroke-width="1.6" opacity="0.65">
+          <line x1="250" y1="530" x2="140" y2="720" />
+          <line x1="420" y1="530" x2="365" y2="720" />
+          <line x1="600" y1="530" x2="600" y2="720" />
+          <line x1="780" y1="530" x2="835" y2="720" />
+          <line x1="950" y1="530" x2="1060" y2="720" />
+          <line x1="65" y1="570" x2="1135" y2="570" />
+          <line x1="15" y1="635" x2="1185" y2="635" />
+        </g>
+
+        <!-- Baseboard -->
+        <rect x="130" y="514" width="940" height="16" fill="#EFE6D6" stroke="#3E3226" stroke-width="2" />
+
+        <!-- Glimpse of Window on Left Wall -->
+        <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+          <polygon points="0,85 88,125 88,430 0,465" fill="#FFFDF8" />
+          <polygon points="0,104 74,136 74,415 0,445" fill="#E6F0EC" />
+          <line x1="36" y1="120" x2="36" y2="430" />
+          <line x1="0" y1="270" x2="74" y2="275" />
+          <polygon points="0,465 98,428 106,440 0,480" fill="#E3CEB4" />
+        </g>
+
+        <!-- Wooden Work Table (Left) -->
+        <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="135" y="455" width="325" height="22" rx="3" fill="#B68F66" />
+          <rect x="155" y="477" width="22" height="175" fill="#9E7952" />
+          <rect x="418" y="477" width="22" height="175" fill="#9E7952" />
+          <rect x="188" y="477" width="18" height="145" fill="#7D6449" />
+          <rect x="388" y="477" width="18" height="145" fill="#7D6449" />
+        </g>
+
+        <!-- Center Stool for Tote Bag -->
+        <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="600" cy="488" rx="56" ry="13" fill="#B68F66" />
+          <line x1="564" y1="498" x2="548" y2="625" stroke-width="9" stroke="#7D6449" />
+          <line x1="636" y1="498" x2="652" y2="625" stroke-width="9" stroke="#7D6449" />
+          <line x1="600" y1="501" x2="600" y2="635" stroke-width="9" stroke="#9E7952" />
+          <line x1="556" y1="565" x2="644" y2="565" stroke-width="6" stroke="#7D6449" />
+        </g>
+
+        <!-- Low Wooden Bookshelf (Right of Center) -->
+        <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+          <rect x="680" y="388" width="240" height="162" rx="3" fill="#A9825A" />
+          <rect x="692" y="400" width="216" height="138" fill="#7D6449" />
+          <rect x="692" y="472" width="216" height="12" fill="#B68F66" />
+          <path d="M780 538 V512 C780 500 820 500 820 512 V538 Z" fill="#D9BC94" />
+          <path d="M790 500 C792 486 804 482 812 490 M800 500 C806 488 818 486 824 494" fill="none" stroke="#5F7D4C" stroke-width="2.5" />
+        </g>
+
+        <!-- Small Round Side Table -->
+        <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+          <ellipse cx="955" cy="492" rx="54" ry="14" fill="#B68F66" />
+          <line x1="922" y1="503" x2="914" y2="628" stroke-width="8" stroke="#7D6449" />
+          <line x1="988" y1="503" x2="996" y2="628" stroke-width="8" stroke="#7D6449" />
+          <line x1="955" y1="506" x2="955" y2="636" stroke-width="8" stroke="#9E7952" />
+        </g>
+
+        <!-- Fairy Light Wire & Twinkling Bulbs -->
+        <path d="M 130,68 Q 365,125 600,76 Q 835,125 1070,68" fill="none" stroke="#3E3226" stroke-width="2.2" />
+        <g class="h-fairy-bulbs" stroke="#3E3226" stroke-width="1.5">
+          <circle class="h-bulb h-bulb-a" cx="185" cy="84" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-b" cx="255" cy="96" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-a" cx="330" cy="102" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-b" cx="410" cy="99" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-a" cx="495" cy="90" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-b" cx="600" cy="78" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-a" cx="695" cy="90" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-b" cx="875" cy="101" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-a" cx="955" cy="93" r="6" fill="#FFE699" />
+          <circle class="h-bulb h-bulb-b" cx="1025" cy="80" r="6" fill="#FFE699" />
+        </g>
+      </svg>
+
+      <a href="category.html?c=originals&amp;sub=Wall+Paintings" class="h-hotspot hs-wall-painting" aria-label="Wall paintings: Into the Woods">
+        <span class="h-wood-frame"><img src="images/room/wall-into-the-woods.jpg" alt=""></span>
+        <span class="h-tooltip">Wall paintings</span>
+      </a>
+
+      <a href="category.html?c=originals&amp;sub=Round+Canvas" class="h-hotspot hs-round-canvas" aria-label="Round canvas: peacock painting">
+        <span class="h-round-frame"><img src="images/room/round-peacock.jpg" alt=""></span>
+        <span class="h-tooltip">Round canvas</span>
+      </a>
+
+      <a href="category.html?c=stationery&amp;sub=Printed+Bookmarks" class="h-hotspot hs-bookmarks" aria-label="Bookmarks, coming soon">
+        <span class="h-bookmark-trio">
+          <span class="h-bm"><img src="images/room/bm-1.jpg" alt=""></span>
+          <span class="h-bm"><img src="images/room/bm-3.jpg" alt=""></span>
+          <span class="h-bm"><img src="images/room/bm-5.jpg" alt=""></span>
+        </span>
+        <span class="h-tooltip">Bookmarks (coming soon)</span>
+      </a>
+
+      <a href="category.html?c=stationery&amp;sub=Calendars" class="h-hotspot hs-calendar" aria-label="Desk calendar">
+        <img src="images/room/calendar-december.jpg" alt="">
+        <span class="h-tooltip">Desk calendar</span>
+      </a>
+
+      <a href="category.html?c=stationery&amp;sub=Journals" class="h-hotspot hs-journal" aria-label="Journal">
+        <img src="images/room/journal.jpg" alt="">
+        <span class="h-tooltip">Journal</span>
+      </a>
+
+      <a href="category.html?c=totes" class="h-hotspot hs-tote" aria-label="Tote bags">
+        <svg viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+          <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M38 52 C38 12 82 12 82 52" fill="none" stroke-width="5" />
+            <path d="M44 52 C44 22 76 22 76 52" fill="none" stroke="#EFE0CC" stroke-width="2" />
+            <path d="M14 50 H106 L112 164 H8 Z" fill="#F7EFE2" />
+            <path d="M14 62 H106" stroke="#E3CEB4" stroke-width="2" />
+          </g>
+          <image href="images/room/sunset-golden.jpg" x="30" y="76" width="60" height="78" preserveAspectRatio="xMidYMid meet" />
+        </svg>
+        <span class="h-tooltip">Tote bags</span>
+      </a>
+
+      <a href="category.html?c=stationery&amp;sub=Notebooks" class="h-hotspot hs-notebooks" aria-label="Notebooks: Joy, Peace, Explore">
+        <span class="h-notebook-trio">
+          <img src="images/room/notebook-joy.jpg" alt="">
+          <img src="images/room/notebook-peace.jpg" alt="">
+          <img src="images/room/notebook-explore.jpg" alt="">
+        </span>
+        <span class="h-tooltip">Notebooks</span>
+      </a>
+
+      <a href="category.html?c=stationery&amp;sub=Notepads" class="h-hotspot hs-notepads" aria-label="Notepads">
+        <img src="images/room/notepad-sunset-garden.jpg" alt="">
+        <span class="h-tooltip">Notepads</span>
+      </a>
+
+      <a href="contact.html?topic=bulk" class="h-hotspot hs-gift" aria-label="Custom gift orders">
+        <svg viewBox="0 0 110 110" aria-hidden="true" focusable="false">
+          <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="18" y="42" width="74" height="58" rx="3" fill="#E9876B" />
+            <rect x="14" y="30" width="82" height="16" rx="3" fill="#F09A7D" />
+            <rect x="48" y="30" width="14" height="70" fill="#F7E6C4" />
+            <path d="M55,30 C36,12 24,22 48,30 C72,22 74,12 55,30 Z" fill="#F7E6C4" />
+          </g>
+        </svg>
+        <span class="h-tooltip">Custom gift orders</span>
+      </a>
+
+      <a href="contact.html" class="h-hotspot hs-easel" aria-label="Custom painting">
+        <svg viewBox="0 0 210 340" aria-hidden="true" focusable="false">
+          <g stroke="#3E3226" stroke-width="2.5" stroke-linejoin="round">
+            <line x1="105" y1="20" x2="45" y2="325" stroke-width="9" stroke="#7D6449" />
+            <line x1="105" y1="20" x2="165" y2="325" stroke-width="9" stroke="#7D6449" />
+            <line x1="105" y1="25" x2="105" y2="305" stroke-width="8" stroke="#68513A" />
+            <rect x="45" y="63" width="120" height="169" rx="2" fill="#FFFDF9" />
+          </g>
+          <image href="images/room/easel-night-we-met.jpg" x="47" y="65" width="116" height="165" preserveAspectRatio="xMidYMid meet" />
+          <g stroke="#3E3226" stroke-linejoin="round">
+            <path d="M163 65 V230 H84 L92 218 L84 206 L98 192 L90 178 L106 164 L100 150 L118 136 L112 122 L132 108 L128 94 L146 82 L142 70 L150 65 Z" fill="#FFFDF9" stroke="none" />
+            <path d="M100 214 Q128 196 158 206 M112 190 L150 178" fill="none" stroke="#B9A389" stroke-width="1.4" />
+            <rect x="45" y="63" width="120" height="169" rx="2" fill="none" stroke-width="2.5" />
+            <rect x="28" y="228" width="154" height="12" rx="2" fill="#B68F66" stroke-width="2.5" />
+            <rect x="93" y="52" width="24" height="16" rx="2" fill="#B68F66" stroke-width="2.5" />
+            <ellipse cx="152" cy="212" rx="34" ry="24" transform="rotate(-18 152 212)" fill="#D8B68C" stroke-width="2.5" />
+            <circle cx="140" cy="202" r="4" fill="#C86D51" stroke="none" />
+            <circle cx="155" cy="197" r="4" fill="#E3B45A" stroke="none" />
+            <circle cx="168" cy="206" r="4" fill="#6F9A8D" stroke="none" />
+            <circle cx="162" cy="220" r="4" fill="#6D84A3" stroke="none" />
+          </g>
+        </svg>
+        <span class="h-tooltip">Custom painting</span>
+      </a>
     </div>
-    <div class="slider-ctl"><div class="dots" id="dots"></div><button type="button" class="pause" id="slider-pause" aria-label="Pause the slideshow"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
+
+    <p class="h-studio-hello"><span class="h-studio-script">Welcome to my studio.</span> Click anything in the room to see it in the shop.</p>
+    <nav class="h-studio-mobile-nav" aria-label="Things in the studio">
+      <a href="category.html?c=originals&amp;sub=Wall+Paintings">Wall paintings</a>
+      <a href="category.html?c=originals&amp;sub=Round+Canvas">Round canvas</a>
+      <a href="category.html?c=stationery&amp;sub=Calendars">Desk calendar</a>
+      <a href="category.html?c=stationery&amp;sub=Journals">Journal</a>
+      <a href="category.html?c=stationery&amp;sub=Notebooks">Notebooks</a>
+      <a href="category.html?c=stationery&amp;sub=Notepads">Notepads</a>
+      <a href="category.html?c=totes">Tote bags</a>
+      <a href="category.html?c=stationery&amp;sub=Printed+Bookmarks">Bookmarks (coming soon)</a>
+      <a href="contact.html?topic=bulk">Custom gift orders</a>
+      <a href="contact.html">Custom painting</a>
+    </nav>
   </section>
 
   <!-- New arrivals -->
@@ -188,6 +381,7 @@
 <script src="js/catalog.js"></script>
 <!-- /@scripts -->
 <script src="js/reviews.js"></script>
+<script src="js/studio.js"></script>
 <script src="js/pages/home.js"></script>
 </body>
 </html>
