@@ -61,10 +61,34 @@ HART.ready(function () {
 
   // Gallery
   var cur = 0, main = document.getElementById('main-img');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, swapT;
   function show(i) {
     cur = (i + photos.length) % photos.length;
-    main.src = photos[cur];
+    var src = photos[cur];
     root.querySelectorAll('.thumbs button').forEach(function (b, j) { if (j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    if (calm) { main.src = src; return; }
+    // Gentle cross-fade: fade out, swap the photo, fade back in once it has loaded
+    clearTimeout(swapT);
+    main.classList.add('swapping');
+    swapT = setTimeout(function () {
+      main.onload = main.onerror = function () { main.classList.remove('swapping'); };
+      main.src = src;
+      if (main.complete) main.classList.remove('swapping');
+    }, 180);
+  }
+  // Swipe between photos on phones
+  var gm = root.querySelector('.gallery-main'), sx = null, sy = 0;
+  if (photos.length > 1 && gm) {
+    gm.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    gm.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    });
+    gm.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
   }
   root.addEventListener('click', function (e) {
     var t = e.target.closest('button'); if (!t) return;

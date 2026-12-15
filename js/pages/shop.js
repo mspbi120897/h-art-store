@@ -6,7 +6,7 @@ HART.ready(function () {
   var SL = {
     originals:   { title: 'One painting. Only one of it. Soon, yours.', text: 'Hand-painted originals in every size, from A4 to statement wall paintings.', pics: ['garden_chai_wala', 'summers_calling', 'soulmates'] },
     collections: { title: 'Paintings that belong together.', text: 'The Sunset Series: skies and seas at the end of the day. Collect one, or the whole set.', pics: ['@collections', 'sunset_golden_sea', 'sunset_heron_at_sunset'] },
-    stationery:  { title: 'Art you can use every day.', text: 'Calendars now, with notebooks, journals and bookmarks on the way.', pics: ['@stationery', 'pausha', 'chaitra'] },
+    stationery:  { title: 'Art you can use every day.', text: 'A 2027 desk calendar, notebooks, notepads and a journal, each with my paintings on them.', pics: ['@stationery', 'desk_calendar', 'notebook_nurture_your_soul'] },
     prints:      { title: 'Your favourite paintings, for every wall.', text: 'Quality art prints are coming soon.', pics: ['@prints', 'golden_sunset', 'the_old_tree'] },
     magnets:     { title: 'Little pieces of art, everywhere.', text: 'Wall magnets, fridge magnets and vintage frames are coming soon.', pics: ['@magnets', 'boat_journey', 'soulmates'] },
     totes:       { title: 'Art you can carry.', text: 'Hand-painted and hand-embroidered tote bags are coming soon.', pics: ['@totes', 'sunflower_field', 'garden_chai_wala'] }

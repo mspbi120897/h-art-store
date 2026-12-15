@@ -17,7 +17,7 @@ window.HART = {
       image: 'images/paintings/sunset-series-group.jpg', placeholder: 'img/wall.svg',
       subs: [] /* filled from each product's "collection" */ },
     { id: 'stationery', name: 'Art Stationery', desc: 'Calendars, notepads, notebooks, journals and bookmarks with my paintings on them. Hand-painted bookmarks are originals, each one of a kind.',
-      image: 'images/products/stationery/art-stationery-notebooks.jpg', placeholder: 'img/stationery.svg',
+      image: 'images/products/stationery/art-stationery-table.jpg', placeholder: 'img/stationery.svg',
       subs: ['Calendars', 'Notepads', 'Notebooks', 'Journals', 'Printed Bookmarks', 'Hand-Painted Bookmarks'] },
     { id: 'prints', name: 'Art Prints', desc: 'Quality prints of my favourite paintings, for every wall and budget.',
       image: 'img/prints.svg', placeholder: 'img/prints.svg', subs: ['Art Prints'] },
