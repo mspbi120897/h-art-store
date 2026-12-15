@@ -32,7 +32,7 @@ HART.ready(function () {
   actions += '<button type="button" class="btn btn-outline wish-btn" id="wish-btn" data-wish="' + E(p.id) + '" aria-pressed="false">Add to wishlist</button>';
   var ask = p.sold ? 'This piece has found its home. Message me if you would like something similar painted for you.'
     : p.soon ? 'This is on its way. Message me to hear first when it arrives.'
-    : 'Questions about this piece? I am happy to send more photos.';
+    : 'Questions about this piece? I\'m happy to send more photos.';
 
   root.innerHTML =
     '<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="category.html?c=' + p.cat + '">' + E(cat.name || 'Shop') + '</a><span aria-hidden="true">›</span><span style="color: var(--ink)">' + E(p.name) + '</span></nav>' +
