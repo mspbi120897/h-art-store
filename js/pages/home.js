@@ -3,7 +3,7 @@ HART.ready(function () {
   var E = HART.esc;
   // Slider: auto-plays every 5 s, pauses on hover, focus or the pause button,
   // swipes on phones, and stays still for people who prefer less motion
-  var slider = document.getElementById('slider'), imgs = slider.querySelectorAll('img'), dots = document.getElementById('dots');
+  var slider = document.getElementById('slider'), imgs = slider.querySelectorAll('.slide'), dots = document.getElementById('dots');
   var pauseBtn = document.getElementById('slider-pause'), cur = 0, timer = null;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, paused = still, hover = false;
   imgs.forEach(function (im, i) {
@@ -19,7 +19,7 @@ HART.ready(function () {
     i = (i + imgs.length) % imgs.length;
     imgs[cur].classList.remove('active'); dots.children[cur].removeAttribute('aria-current');
     cur = i; imgs[cur].classList.add('active'); dots.children[cur].setAttribute('aria-current', 'true');
-    imgs[cur].loading = 'eager';
+    imgs[cur].querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
     schedule();
   }
   function schedule() {
@@ -59,10 +59,24 @@ HART.ready(function () {
   var html = '<article class="feature"><img src="' + HART.img(f.image, 700) + '" alt="' + E(f.name) + '">' +
     '<div class="feature-body"><span class="tag">Newest</span><h3>' + E(f.name) + '</h3><p class="lead" style="font-size:16px">' + E(f.brief) + '</p>' +
     '<p class="price">' + HART.rupees(f.price) + '</p><div class="btn-row" style="margin-top:4px">' + HART.buyBtn(f, 'btn') + '' +
-    '<a class="btn btn-outline" href="' + f.link + '">View details</a></div></div></article><div class="mini-list">';
-  na.slice(1).forEach(function (p) {
-    html += '<article class="mini"><img src="' + HART.img(p.image, 240) + '" alt="' + E(p.name) + '" loading="lazy"><div class="mini-body"><a href="' + p.link + '">' + E(p.name) + '</a>' +
-      '<span class="note">' + E(p.note) + '</span><span class="p">' + (p.soon ? 'Coming soon' : p.sold ? 'Sold' : HART.rupees(p.price)) + '</span></div>' + (p.soon ? '<a class="btn-small" href="' + p.link + '">Take a look</a>' : HART.buyBtn(p, 'btn-small')) + '</article>';
+    '<a class="btn btn-outline" href="' + E(f.link) + '">View details</a></div></div></article><div class="mini-list">';
+  // The rest, one row per section (e.g. all five notebooks as one "Notebooks" row)
+  var order = [];
+  HART.categoryDefs.forEach(function (c) { order = order.concat(c.subs); });
+  var groups = {};
+  na.slice(1).forEach(function (p) { (groups[p.sub] = groups[p.sub] || []).push(p); });
+  Object.keys(groups).sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); }).forEach(function (sub) {
+    var g = groups[sub], p = g[0], many = g.length > 1;
+    var buyable = g.filter(function (x) { return !x.soon && !x.sold; });
+    var prices = buyable.map(function (x) { return x.price; });
+    var low = prices.length ? Math.min.apply(null, prices) : 0, same = prices.every(function (v) { return v === low; });
+    var price = !prices.length ? (p.soon ? 'Coming soon' : 'Sold') : (same ? '' : 'from ') + HART.rupees(low);
+    var href = many ? 'category.html?c=' + encodeURIComponent(p.cat) + '&amp;sub=' + encodeURIComponent(sub) : E(p.link);
+    var name = many ? sub : p.name;
+    var note = many ? g.length + ' designs to choose from' : p.note;
+    var action = many || p.soon ? '<a class="btn-small" href="' + href + '">' + (many ? 'See all ' + g.length : 'Take a look') + '</a>' : HART.buyBtn(p, 'btn-small');
+    html += '<article class="mini"><img src="' + HART.img(p.image, 240) + '" alt="' + E(name) + '" loading="lazy"><div class="mini-body"><a href="' + href + '">' + E(name) + '</a>' +
+      '<span class="note">' + E(note) + '</span><span class="p">' + price + '</span></div>' + action + '</article>';
   });
   html += '<a class="link-under" style="align-self:flex-start;margin-top:8px" href="category.html?c=stationery">See all art stationery</a></div>';
   document.getElementById('new-grid').innerHTML = html;
