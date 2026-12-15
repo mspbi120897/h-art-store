@@ -6,12 +6,13 @@ HART.ready(function () {
   var SL = {
     originals:   { title: 'One painting. Only one of it. Soon, yours.', text: 'Hand-painted originals in every size, from A4 to statement wall paintings.', pics: ['garden_chai_wala', 'summers_calling', 'soulmates'] },
     collections: { title: 'Paintings that belong together.', text: 'The Sunset Series: skies and seas at the end of the day. Collect one, or the whole set.', pics: ['@collections', 'sunset_golden_sea', 'sunset_heron_at_sunset'] },
-    stationery:  { title: 'Art you can use every day.', text: 'Calendars now, with notebooks, journals and bookmarks on the way.', pics: ['@stationery', 'pausha', 'chaitra'] },
+    stationery:  { title: 'Art you can use every day.', text: 'A 2027 desk calendar, notepads, notebooks and a journal, all with my paintings on them.', pics: ['images/products/stationery/art-stationery-flat-lay.jpg', 'images/products/stationery/desk-calendar-2027-march-photo.jpg', 'images/products/stationery/stationery-on-desk.jpg'] },
     prints:      { title: 'Your favourite paintings, for every wall.', text: 'Quality art prints are coming soon.', pics: ['@prints', 'golden_sunset', 'the_old_tree'] },
     magnets:     { title: 'Little pieces of art, everywhere.', text: 'Wall magnets, fridge magnets and vintage frames are coming soon.', pics: ['@magnets', 'boat_journey', 'soulmates'] },
     totes:       { title: 'Art you can carry.', text: 'Hand-painted and hand-embroidered tote bags are coming soon.', pics: ['@totes', 'sunflower_field', 'garden_chai_wala'] }
   };
   function pic(k) {
+    if (k.indexOf('images/') === 0) return k;
     if (k.charAt(0) === '@') { var c = C.filter(function (x) { return x.id === k.slice(1); })[0]; return c.image; }
     var p = HART.find(k); return p ? p.image : '';
   }

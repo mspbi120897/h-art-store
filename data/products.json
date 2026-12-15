@@ -488,11 +488,12 @@
     "medium": "",
     "size": "6 × 4 inches",
     "photos": [
-      "images/products/stationery/desk-calendar-2027-january.jpg",
-      "images/products/stationery/desk-calendar-2027-all-months.jpg",
-      "images/products/stationery/desk-calendar-2027-march.jpg",
-      "images/products/stationery/desk-calendar-2027-july.jpg",
-      "images/products/stationery/desk-calendar-2027-december.jpg"
+      "images/products/stationery/desk-calendar-2027-january-photo.jpg",
+      "images/products/stationery/desk-calendar-2027-march-photo.jpg",
+      "images/products/stationery/desk-calendar-2027-may-photo.jpg",
+      "images/products/stationery/desk-calendar-2027-september-photo.jpg",
+      "images/products/stationery/desk-calendar-2027-december-photo.jpg",
+      "images/products/stationery/desk-calendar-2027-all-months.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -525,6 +526,7 @@
     "size": "A5",
     "photos": [
       "images/products/stationery/notebook-nurture-your-soul-front.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-photo.jpg",
       "images/products/stationery/notebook-nurture-your-soul-back.jpg"
     ],
     "sold": false,
@@ -770,6 +772,7 @@
     "size": "A6",
     "photos": [
       "images/products/stationery/notepad-sunset-garden-front.jpg",
+      "images/products/stationery/notepad-sunset-garden-photo.jpg",
       "images/products/stationery/notepad-sunset-garden-back.jpg"
     ],
     "sold": false,
@@ -1120,7 +1123,8 @@
     "medium": "",
     "size": "6.25 × 9.25 inches",
     "photos": [
-      "images/products/stationery/journal-live-a-little-more-front.jpg"
+      "images/products/stationery/journal-live-a-little-more-front.jpg",
+      "images/products/stationery/journal-live-a-little-more-photo.jpg"
     ],
     "sold": false,
     "coming_soon": false,
