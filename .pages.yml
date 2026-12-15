@@ -121,5 +121,5 @@ content:
         type: string
       - name: order_email_key
         label: Order email key (Web3Forms)
-        description: Paste the access key Web3Forms emailed you. Orders placed on the site are then emailed to you.
+        description: Optional, for later. Order emails are switched off in js/integrations.js for now, so this key does nothing until they are switched on.
         type: string

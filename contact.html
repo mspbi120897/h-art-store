@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Ask Harshita for a custom painting, a bulk or corporate order, or anything else.">
+<title>Custom Paintings & Contact — H Art Store</title>
+<!-- @head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#C9B5A0">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<!-- /@head -->
+</head>
+<body>
+
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">H Art Store<span class="logo-by">by Harshita Kumrawat</span></a>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
+      <a href="index.html#about">About</a>
+      <a href="contact.html" aria-current="page">Custom &amp; Contact</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html#search" aria-label="Search the shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <a class="icon-btn" href="wishlist.html" data-wish-label aria-label="Wishlist"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="badge" data-wish-count hidden>0</span></a>
+      <a class="icon-btn nav-cart" href="cart.html" data-cart-label aria-label="Cart"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" data-cart-count hidden>0</span></a>
+      <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<!-- /@header -->
+
+<main id="main" class="wrap text-page contact-page">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><span aria-current="page">Custom &amp; contact</span></nav>
+  <h1>Let's talk</h1>
+  <p class="lead">Want a painting made just for you, gifts for your team, or more photos of a piece? Tell me below, and your message will be ready to send on Instagram<span data-wa-only hidden>, WhatsApp</span><span data-mail-only hidden> or email</span>.</p>
+  <div class="contact-layout">
+    <form id="contact-form" class="contact-form" novalidate>
+      <fieldset class="topic"><legend>What is it about?</legend>
+        <label><input type="radio" name="topic" value="A custom painting" checked> A custom painting</label>
+        <label><input type="radio" name="topic" value="A bulk or corporate order"> Bulk or corporate order</label>
+        <label><input type="radio" name="topic" value="A piece in the shop"> A piece in the shop</label>
+        <label><input type="radio" name="topic" value="Something else"> Something else</label>
+      </fieldset>
+      <div class="form-grid">
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="ce-name"><span class="err" id="ce-name">Please add your name.</span></div>
+        <div class="field"><label for="c-when">Needed by <span>(optional)</span></label><input id="c-when" name="when" type="text" maxlength="60" placeholder="e.g. 20 January"></div>
+        <div class="field full" data-custom-only><label for="c-size">Size <span>(optional)</span></label><input id="c-size" name="size" type="text" maxlength="80" placeholder="e.g. A4, 12 × 16 inches, a large wall painting"></div>
+        <div class="field full" data-bulk-only hidden><label for="c-qty">How many? <span>(optional)</span></label><input id="c-qty" name="qty" type="text" inputmode="numeric" maxlength="20"></div>
+        <div class="field full"><label for="c-msg">Your idea or question</label><textarea id="c-msg" name="message" maxlength="1500" required aria-describedby="ce-msg" placeholder="A place, a memory, a person, colours you love…"></textarea><span class="err" id="ce-msg">Please tell me a little about it.</span></div>
+      </div>
+      <p class="small-note">If you have a reference photo, you can send it in the chat after your message.</p>
+      <div class="btn-row"><button type="submit" class="btn">Prepare my message</button></div>
+    </form>
+    <section class="send-box" id="contact-box" aria-live="polite"></section>
+    <aside class="contact-side">
+      <div class="custom-card">
+        <h2>How a custom painting works</h2>
+        <ol class="steps">
+          <li><strong>Share your idea</strong><span>A photo or reference, the size and any colours in mind.</span></li>
+          <li><strong>Agree on price and timing</strong><span>I reply with a quote and how long it will take.</span></li>
+          <li><strong>I paint it for you</strong><span>Made by hand and packed carefully for delivery.</span></li>
+        </ol>
+      </div>
+      <div class="contact-direct">
+        <h2>Or message me directly</h2>
+        <div class="btn-row"><a class="btn btn-outline" href="https://ig.me/m/harshitak_art" target="_blank" rel="noopener noreferrer">Instagram</a><a class="btn btn-outline" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><a class="btn btn-outline" data-contact="email" href="#" hidden>Email</a></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- @footer -->
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col"><span class="brand">H Art Store</span><span>Original paintings by Harshita Kumrawat, hand-painted in India.</span>
+        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
+      <div class="col"><strong>Shop</strong><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div>
+      <div class="col"><strong>Help</strong><a href="contact.html">Custom paintings &amp; contact</a><a href="shipping-returns.html">Shipping &amp; returns</a><a href="faq.html">Questions &amp; answers</a><a href="cart.html">Your cart</a><a href="wishlist.html">Your wishlist</a></div>
+      <div class="col"><strong>How buying works</strong><span class="small">Place your order here and send it to me on WhatsApp or Instagram. I confirm it, you pay by UPI, and I pack your piece carefully by hand.</span><span class="small">No payment is taken on this website.</span></div>
+    </div>
+    <div class="bottom"><span>© <span data-year>2026</span> H Art Store. All rights reserved.</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
+  </div>
+</footer>
+<!-- /@footer -->
+
+<!-- @scripts -->
+<script src="js/integrations.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/catalog.js"></script>
+<!-- /@scripts -->
+<script src="js/pages/contact.js"></script>
+</body>
+</html>
