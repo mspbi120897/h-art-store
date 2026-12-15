@@ -1,0 +1,390 @@
+/* H Art Store: the still studio room at the top of the homepage. Layout from Gemini, adapted for the site. */
+.h-studio-hero {
+  --brand-brown: #7D6449;
+  --brand-ink: #3E3226;
+  --brand-cream: #FAF5EB;
+  --brand-cream-soft: #F3ECE0;
+
+  background-color: var(--brand-cream);
+  color: var(--brand-ink);
+  font-family: inherit;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0.75rem 0.75rem 1rem;
+  box-sizing: border-box;
+}
+
+/* Keeps the cosy room proportions fixed to one screen without scrolling/panning */
+.h-studio-stage {
+  position: relative;
+  width: min(100%, 1400px, calc((100svh - 10rem) * (1200 / 720)));
+  aspect-ratio: 1200 / 720;
+  border: 2px solid var(--brand-ink);
+  border-radius: 10px;
+  background: var(--brand-cream);
+  box-shadow: 0 10px 28px rgba(62, 50, 38, 0.08);
+  overflow: hidden;
+}
+
+.h-studio-room-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Soft fairy light twinkle */
+@keyframes h-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.h-bulb-a {
+  animation: h-twinkle 3.4s ease-in-out infinite;
+}
+
+.h-bulb-b {
+  animation: h-twinkle 4.2s ease-in-out infinite 1.5s;
+}
+
+/* Interactive hotspots */
+.h-hotspot {
+  position: absolute;
+  display: block;
+  text-decoration: none;
+  color: var(--brand-ink);
+  cursor: pointer;
+  border-radius: 6px;
+  transition: filter 0.2s ease;
+}
+
+.h-hotspot > img,
+.h-hotspot > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.h-hotspot img { object-fit: contain; }
+
+/* Soft glow on hover, keyboard focus, or mobile tap (.is-tapped) */
+.h-hotspot:hover,
+.h-hotspot:focus-visible,
+.h-hotspot.is-tapped {
+  filter: drop-shadow(0 0 10px rgba(255, 240, 195, 0.95))
+          drop-shadow(0 0 4px rgba(125, 100, 73, 0.65));
+  z-index: 15;
+}
+
+.h-hotspot:focus-visible {
+  outline: 2.5px solid var(--brand-ink);
+  outline-offset: 4px;
+}
+
+/* Floating label pill */
+.h-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  background-color: var(--brand-cream);
+  color: var(--brand-ink);
+  border: 1.5px solid var(--brand-ink);
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  font-size: clamp(0.72rem, 1.05vw, 0.88rem);
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 4px 10px rgba(62, 50, 38, 0.14);
+  transition: opacity 0.18s ease;
+  z-index: 20;
+}
+
+.h-hotspot:hover .h-tooltip,
+.h-hotspot:focus-visible .h-tooltip,
+.h-hotspot.is-tapped .h-tooltip {
+  opacity: 1;
+}
+
+/* Keep top-wall bookmark tooltip below so it never clips at the ceiling */
+.hs-bookmarks .h-tooltip {
+  bottom: auto;
+  top: calc(100% + 8px);
+}
+
+/* --- Object Positions (Percentages match the 1200x720 room) --- */
+
+/* 1. Big Wall Painting ("Into the Woods") */
+.hs-wall-painting {
+  left: 16.5%;
+  top: 19%;
+  width: 17%;
+  aspect-ratio: 1 / 1;
+}
+.h-wood-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  box-sizing: border-box;
+  background: #9E7952;
+  border: 2.5px solid var(--brand-ink);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 2px #7D6449;
+}
+.h-wood-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--brand-ink);
+  box-sizing: border-box;
+}
+
+/* 2. Round Peacock Canvas */
+.hs-round-canvas {
+  left: 41.5%;
+  top: 23.5%;
+  width: 11.5%;
+  aspect-ratio: 1 / 1;
+}
+.h-round-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--brand-ink);
+  background: var(--brand-cream);
+}
+.h-round-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 3. Hanging Bookmarks between fairy light bulbs */
+.hs-bookmarks {
+  left: 62%;
+  top: 13.4%;
+  width: 9%;
+  height: 13%;
+}
+.h-bookmark-trio {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+}
+.h-bm {
+  display: block;
+  height: 88%;
+  padding: 1px;
+  background: #FFF;
+  border: 1.5px solid var(--brand-ink);
+  transform: rotate(-4deg);
+}
+.h-bm:nth-child(2) { margin-top: 6%; transform: rotate(3deg); }
+.h-bm:nth-child(3) { transform: rotate(-2deg); }
+.h-bm img { display: block; height: 100%; width: auto; }
+
+/* Two framed A4 paintings on the wall above the bookshelf */
+.hs-frames {
+  left: 58.5%;
+  top: 31%;
+  width: 17.5%;
+  height: 20%;
+}
+.h-frame-pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+}
+.h-a4-frame {
+  display: block;
+  height: 100%;
+  aspect-ratio: 0.72;
+  padding: 3.5%;
+  box-sizing: border-box;
+  border: 2.5px solid var(--brand-ink);
+  box-shadow: 3px 4px 0 rgba(62, 50, 38, 0.15);
+}
+.h-a4-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  box-sizing: border-box;
+  background: #FFFDF8;
+  border: 1px solid var(--brand-ink);
+}
+.h-a4-dark { background: #4A3A2C; margin-top: 4%; height: 92%; }
+.h-a4-light { background: #F3E9D8; }
+
+/* 4. Desk Calendar on Table */
+.hs-calendar {
+  left: 13.5%;
+  top: 49.3%;
+  width: 12.55%;
+  height: 13.9%;
+}
+.hs-calendar img {
+  border: 1.5px solid var(--brand-ink);
+  background: #FFF;
+}
+
+/* 5. Journal Lying Flat on Table */
+/* Propped up and leaning a little, so the cover shows whole */
+.hs-journal {
+  left: 30.5%;
+  top: 48.6%;
+  width: 6%;
+  height: 14.2%;
+  transform: rotate(-5deg);
+  transform-origin: 50% 100%;
+}
+.hs-journal img {
+  border: 1.5px solid var(--brand-ink);
+  box-shadow: 2px 3px 0 var(--brand-brown);
+  box-sizing: border-box;
+}
+
+/* 6. Tote Bag in Center of Room */
+.hs-tote {
+  left: 45%;
+  top: 44%;
+  width: 10%;
+  height: 24%;
+}
+
+/* 7. Bookshelf: 3 Notebooks (Joy, Peace, Explore) */
+.hs-notebooks {
+  left: 58.2%;
+  top: 56.6%;
+  width: 12.2%;
+  height: 8.9%;
+}
+.h-notebook-trio {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+}
+.h-notebook-trio img {
+  height: 100%;
+  width: auto;
+  border: 1.5px solid var(--brand-ink);
+  border-radius: 1px;
+  box-sizing: border-box;
+}
+
+/* 8. Bookshelf: 1 Notepad (same size as a notebook) */
+.hs-notepads {
+  left: 71.1%;
+  top: 56.6%;
+  width: 3.9%;
+  height: 8.9%;
+}
+.hs-notepads img {
+  box-sizing: border-box;
+  border: 1.5px solid var(--brand-ink);
+  border-radius: 1px;
+}
+
+/* 9. Wrapped Gift Box on Small Round Side Table */
+.hs-gift {
+  left: 75.3%;
+  top: 56.5%;
+  width: 8.5%;
+  height: 12.5%;
+}
+
+/* 10. Easel with Half-Finished Painting & Palette */
+.hs-easel {
+  left: 83%;
+  top: 43%;
+  width: 16.5%;
+  height: 47%;
+}
+
+.h-studio-hello {
+  margin: 0.9rem 0 0.4rem;
+  text-align: center;
+  color: var(--brand-ink);
+}
+.h-studio-script {
+  font-family: var(--script, cursive);
+  font-size: 1.7em;
+  color: var(--brand-brown);
+  margin-right: 0.3rem;
+}
+
+/* Plain text links to the same places (a quiet row on computers, a box on phones) */
+.h-studio-mobile-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  max-width: 60rem;
+}
+.h-studio-mobile-nav a {
+  color: var(--brand-brown);
+  font-size: 0.9rem;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .h-studio-hero {
+    min-height: auto;
+    max-height: none;
+    padding: 0.75rem 0.75rem 1.25rem;
+  }
+
+  .h-studio-stage {
+    width: 100%;
+  }
+
+  .h-studio-mobile-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 0.75rem;
+    margin-top: 0.85rem;
+    padding: 0.65rem 0.75rem;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--brand-cream-soft);
+    border: 1.5px solid var(--brand-brown);
+    border-radius: 8px;
+  }
+
+  .h-studio-mobile-nav a {
+    color: var(--brand-ink);
+    font-size: 0.85rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--brand-brown);
+    text-underline-offset: 3px;
+  }
+}
+
+/* Stop all animations & transitions when reduced motion is enabled */
+@media (prefers-reduced-motion: reduce) {
+  .h-bulb-a,
+  .h-bulb-b {
+    animation: none;
+  }
+
+  .h-hotspot,
+  .h-tooltip {
+    transition: none;
+  }
+}

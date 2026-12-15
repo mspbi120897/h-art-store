@@ -1,57 +1,6 @@
 /* H Art Store — index.html */
 HART.ready(function () {
   var E = HART.esc;
-  // Slider: auto-plays every 5 s, pauses on hover, focus or the pause button,
-  // swipes on phones, and stays still for people who prefer less motion
-  var slider = document.getElementById('slider'), imgs = slider.querySelectorAll('.slide'), dots = document.getElementById('dots');
-  var pauseBtn = document.getElementById('slider-pause'), cur = 0, timer = null;
-  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches, paused = still, hover = false;
-  imgs.forEach(function (im, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('aria-label', 'Show photo ' + (i + 1) + ' of ' + imgs.length); b.innerHTML = '<span></span>';
-    b.addEventListener('click', function () { show(i); });
-    dots.appendChild(b);
-  });
-  slider.insertAdjacentHTML('beforeend', '<button type="button" class="arrow prev" aria-label="Previous photo">‹</button><button type="button" class="arrow next" aria-label="Next photo">›</button>');
-  slider.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
-  slider.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
-  function show(i) {
-    i = (i + imgs.length) % imgs.length;
-    imgs[cur].classList.remove('active'); dots.children[cur].removeAttribute('aria-current');
-    cur = i; imgs[cur].classList.add('active'); dots.children[cur].setAttribute('aria-current', 'true');
-    imgs[cur].querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
-    schedule();
-  }
-  function schedule() {
-    clearTimeout(timer);
-    if (!paused && !hover && !document.hidden && imgs.length > 1) timer = setTimeout(function () { show(cur + 1); }, 5000);
-  }
-  function setPaused(p) {
-    paused = p;
-    pauseBtn.setAttribute('aria-label', p ? 'Play the slideshow' : 'Pause the slideshow');
-    pauseBtn.innerHTML = p ? '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5l12 7-12 7z"/></svg>'
-      : '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
-    schedule();
-  }
-  pauseBtn.addEventListener('click', function () { setPaused(!paused); });
-  slider.addEventListener('mouseenter', function () { hover = true; schedule(); });
-  slider.addEventListener('mouseleave', function () { hover = false; schedule(); });
-  slider.addEventListener('focusin', function () { hover = true; schedule(); });
-  slider.addEventListener('focusout', function () { hover = false; schedule(); });
-  document.addEventListener('visibilitychange', schedule);
-  var x0 = null;
-  slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
-  slider.addEventListener('touchend', function (e) {
-    if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
-  });
-  slider.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(cur - 1);
-    if (e.key === 'ArrowRight') show(cur + 1);
-  });
-  setPaused(paused);
-  show(0);
 
   // New arrivals: one big + the rest listed
   var na = HART.newArrivals, f = na[0];
