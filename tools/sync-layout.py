@@ -80,7 +80,7 @@ def header(cur):
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false"{shop_cur}>Shop {CHEVRON}</button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts {CHEVRON}</button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
       {a('index.html#about', 'About', 'about')}
-      {a('contact.html', 'Custom &amp; Contact', 'contact')}
+      {a('contact.html', 'Custom &amp; contact', 'contact')}
     </nav>
     <div class="header-actions">
       <a class="icon-btn" href="shop.html#search" aria-label="Search the shop">{ICON_SEARCH}</a>
