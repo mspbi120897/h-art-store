@@ -5,147 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Original hand-painted art and art stationery by Harshita Kumrawat.">
 <title>H Art Store</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<!-- @head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#C9B5A0">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<!-- /@head -->
 </head>
 <body>
 
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="logo">H Art Store<span class="logo-by">by Harshita Kumrawat</span></a>
-    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
+      <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" data-current="true">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
       <a href="index.html#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="wishlist.html">Wishlist</a>
-      <a href="cart.html" class="nav-cart">Cart (<span data-cart-count>0</span>)</a>
+      <a href="contact.html">Custom &amp; Contact</a>
     </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html#search" aria-label="Search the shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <a class="icon-btn" href="wishlist.html" data-wish-label aria-label="Wishlist"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="badge" data-wish-count hidden>0</span></a>
+      <a class="icon-btn nav-cart" href="cart.html" data-cart-label aria-label="Cart"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" data-cart-count hidden>0</span></a>
+      <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
+<!-- /@header -->
 
 <main class="wrap product" id="product-root" aria-live="polite"></main>
 
+<!-- @footer -->
 <footer class="site-footer" id="contact">
   <div class="wrap">
     <div class="cols">
       <div class="col"><span class="brand">H Art Store</span><span>Original paintings by Harshita Kumrawat, hand-painted in India.</span>
-        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
+        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
       <div class="col"><strong>Shop</strong><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div>
-      <div class="col"><strong>Your order</strong><a href="cart.html">Cart</a><a href="wishlist.html">Wishlist</a><a href="checkout.html">Checkout</a></div>
-      <div class="col"><strong>Shipping &amp; returns</strong><span class="small">Every order is packed carefully by hand before it ships.</span><span class="small">Each original is one of a kind. If anything arrives damaged, message me with a photo and I'll help sort it out.</span></div>
+      <div class="col"><strong>Help</strong><a href="contact.html">Custom paintings &amp; contact</a><a href="shipping-returns.html">Shipping &amp; returns</a><a href="faq.html">Questions &amp; answers</a><a href="cart.html">Your cart</a><a href="wishlist.html">Your wishlist</a></div>
+      <div class="col"><strong>How buying works</strong><span class="small">Place your order here and send it to me on WhatsApp or Instagram. I confirm it, you pay by UPI, and I pack your piece carefully by hand.</span><span class="small">No payment is taken on this website.</span></div>
     </div>
-    <div class="bottom">© 2026 H Art Store. All rights reserved.</div>
+    <div class="bottom"><span>© <span data-year>2026</span> H Art Store. All rights reserved.</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
   </div>
 </footer>
+<!-- /@footer -->
 
+<!-- @scripts -->
+<script src="js/integrations.js"></script>
 <script src="js/cart.js"></script>
-<script src="js/wishlist.js"></script>
 <script src="js/catalog.js"></script>
-<script>
-HART.ready(function () {
-  var E = HART.esc, root = document.getElementById('product-root');
-  var id = new URLSearchParams(location.search).get('id');
-  var p = HART.find(id);
-
-  if (!p) {
-    root.innerHTML = '<div class="not-found"><h1 class="h2">We couldn\'t find that piece</h1><p class="lead" style="margin-top:12px">It may have moved. Have a look around the shop instead.</p><div class="btn-row" style="justify-content:center;margin-top:20px"><a class="btn" href="shop.html">Browse the shop</a></div></div>';
-    return;
-  }
-
-  var cat = HART.categories.filter(function (c) { return c.id === p.cat; })[0] || {};
-  document.title = p.name + ' — H Art Store';
-  var md = document.querySelector('meta[name="description"]');
-  if (md && p.description) md.setAttribute('content', p.description.slice(0, 155));
-
-  var photos = p.photos.length ? p.photos : [p.image];
-  var facts = [];
-  if (p.medium) facts.push(['Medium', p.medium]);
-  if (p.size) facts.push(['Size', p.size]);
-  facts.push(['Category', p.sub]);
-  if (p.collection) facts.push(['Collection', p.collection]);
-  if (p.oneOfAKind) facts.push(['Edition', 'Original, one of a kind']);
-
-  var status = p.soon ? '<span class="pill">Coming soon</span>'
-    : p.sold ? '<span class="pill sold">Sold</span>'
-    : p.oneOfAKind ? '<span class="pill">One of a kind</span>' : '';
-
-  var ig = (window.HART_CONTACT && window.HART_CONTACT.instagram) || 'harshitak_art';
-  var actions = '';
-  if (!p.soon && !p.sold) actions += HART.buyBtn(p, 'btn', 'Add to cart');
-  actions += '<button type="button" class="btn btn-outline wish-btn" id="wish-btn" aria-pressed="false">Add to wishlist</button>';
-  var ask = p.sold ? 'This piece has found its home. Message me if you would like something similar painted for you.'
-    : p.soon ? 'This is on its way. Message me to hear first when it arrives.'
-    : 'Questions about this piece? I am happy to send more photos.';
-
-  root.innerHTML =
-    '<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">›</span><a href="category.html?c=' + p.cat + '">' + E(cat.name || 'Shop') + '</a><span aria-hidden="true">›</span><span style="color: var(--ink)">' + E(p.name) + '</span></nav>' +
-    '<div class="product-layout">' +
-      '<div><div class="gallery-main">' + HART.soldTag(p) +
-        '<img id="main-img" src="' + E(photos[0]) + '" alt="' + E(p.name) + '">' +
-        (photos.length > 1 ? '<button type="button" class="arrow prev" aria-label="Previous photo">‹</button><button type="button" class="arrow next" aria-label="Next photo">›</button>' : '') +
-      '</div>' +
-      (photos.length > 1 ? '<div class="thumbs" role="group" aria-label="Photos">' + photos.map(function (src, i) {
-        return '<button type="button" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"' + (i === 0 ? ' aria-current="true"' : '') + '><img src="' + E(src) + '" alt=""></button>';
-      }).join('') + '</div>' : '') +
-      '</div>' +
-      '<div class="product-info">' +
-        '<p class="eyebrow">' + E(p.collection || p.sub) + '</p>' +
-        '<h1>' + E(p.name) + '</h1>' +
-        '<div class="price-line">' + (p.soon ? '' : '<span class="big-price">' + HART.rupees(p.price) + '</span>') + status + '</div>' +
-        (p.description ? '<p class="desc">' + E(p.description) + '</p>' : (p.note ? '<p class="desc">' + E(p.note) + '</p>' : '')) +
-        '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + E(f[0]) + '</dt><dd>' + E(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
-        '<div class="btn-row">' + actions + '</div>' +
-        '<p class="small-note">' + E(ask) + ' <a class="link-under" href="https://ig.me/m/' + E(ig) + '" target="_blank" rel="noopener">Message me on Instagram</a></p>' +
-      '</div>' +
-    '</div>' +
-    '<section class="related" id="related" hidden><h2>You may also like</h2><div class="coll-grid" id="related-grid"></div></section>';
-
-  // Gallery
-  var cur = 0, main = document.getElementById('main-img');
-  function show(i) {
-    cur = (i + photos.length) % photos.length;
-    main.src = photos[cur];
-    root.querySelectorAll('.thumbs button').forEach(function (b, j) { if (j === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-  }
-  root.addEventListener('click', function (e) {
-    var t = e.target.closest('button'); if (!t) return;
-    if (t.hasAttribute('data-i')) show(+t.getAttribute('data-i'));
-    else if (t.classList.contains('prev')) show(cur - 1);
-    else if (t.classList.contains('next')) show(cur + 1);
-  });
-
-  // Wishlist
-  var wb = document.getElementById('wish-btn');
-  function wishState() {
-    var on = wishlist.isInWishlist(p.id);
-    wb.setAttribute('aria-pressed', on ? 'true' : 'false');
-    wb.textContent = on ? 'In your wishlist ♥' : 'Add to wishlist';
-  }
-  wb.addEventListener('click', function () {
-    if (wishlist.isInWishlist(p.id)) { wishlist.removeItem(p.id); HART.toast('Removed from your wishlist'); }
-    else { wishlist.addItem({ id: p.id, name: p.name, price: p.price, image: p.image }); HART.toast(p.name + ' added to your wishlist'); }
-    wishState();
-  });
-  wishState();
-
-  // You may also like: same section first, then the same category
-  var pool = cat.items ? cat.items.filter(function (x) { return x.id !== p.id; }) : [];
-  pool.sort(function (a, b) { return (b.sub === p.sub) - (a.sub === p.sub) || (a.sold - b.sold); });
-  var rel = pool.slice(0, 4);
-  if (rel.length) {
-    document.getElementById('related').hidden = false;
-    document.getElementById('related-grid').innerHTML = rel.map(function (x) {
-      return '<article class="coll-card"><a class="coll-img" href="' + x.link + '"><img src="' + HART.img(x.image, 600) + '" alt="' + E(x.name) + '" loading="lazy">' + HART.soldTag(x) + '</a>' +
-        '<h2><a href="' + x.link + '">' + E(x.name) + '</a></h2><p class="coll-price' + (x.sold ? ' sold' : '') + '">' + HART.rupees(x.price) + '</p>' + HART.buyBtn(x, 'coll-add') + '</article>';
-    }).join('');
-  }
-});
-</script>
+<!-- /@scripts -->
+<script src="js/pages/product.js"></script>
 </body>
 </html>

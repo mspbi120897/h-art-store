@@ -5,31 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Shop original paintings, the Sunset Series, art stationery, prints, magnets, frames and tote bags from H Art Store.">
 <title>Shop — H Art Store</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<!-- @head -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://res.cloudinary.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#C9B5A0">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
+<!-- /@head -->
 </head>
 <body>
 
+<!-- @header -->
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="logo">H Art Store<span class="logo-by">by Harshita Kumrawat</span></a>
-    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false" data-current="true">Shop <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="shop.html">Shop all</a><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div></div>
       <div class="dd"><button type="button" class="dd-btn" aria-expanded="false">Gifts <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu"><a href="category.html?c=gifts&amp;sub=Gifts+for+Her">Gifts for Her</a><a href="category.html?c=gifts&amp;sub=Gifts+for+Him">Gifts for Him</a><a href="category.html?c=gifts&amp;sub=Corporate+Gifts">Corporate Gifts</a></div></div>
       <a href="index.html#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="wishlist.html">Wishlist</a>
-      <a href="cart.html" class="nav-cart">Cart (<span data-cart-count>0</span>)</a>
+      <a href="contact.html">Custom &amp; Contact</a>
     </nav>
+    <div class="header-actions">
+      <a class="icon-btn" href="shop.html#search" aria-label="Search the shop"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      <a class="icon-btn" href="wishlist.html" data-wish-label aria-label="Wishlist"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg><span class="badge" data-wish-count hidden>0</span></a>
+      <a class="icon-btn nav-cart" href="cart.html" data-cart-label aria-label="Cart"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" data-cart-count hidden>0</span></a>
+      <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
   </div>
 </header>
+<!-- /@header -->
 
-<main>
+<main id="main">
   <!-- Rotating category highlights -->
   <section class="band" aria-roledescription="carousel" aria-label="Shop highlights">
     <div class="wrap" style="padding-top: 24px">
@@ -38,6 +50,19 @@
       <div class="dots" id="dots"></div>
     </div>
   </section>
+
+  <!-- Search -->
+  <section class="wrap" id="search" aria-label="Search the shop" style="scroll-margin-top: 100px">
+    <form class="search-bar" id="search-form" role="search">
+      <div class="search-field">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <label for="q" class="visually-hidden">Search paintings and gifts</label>
+        <input id="q" name="q" type="search" placeholder="Search: sunset, A4, calendar…" autocomplete="off" maxlength="60">
+      </div>
+      <button type="submit" class="btn">Search</button>
+    </form>
+  </section>
+  <section class="wrap search-results" id="search-results" hidden aria-live="polite"></section>
 
   <!-- Jump bar -->
   <nav class="jump" aria-label="Jump to a category">
@@ -48,92 +73,26 @@
   <div id="rows"></div>
 </main>
 
+<!-- @footer -->
 <footer class="site-footer" id="contact">
   <div class="wrap">
     <div class="cols">
       <div class="col"><span class="brand">H Art Store</span><span>Original paintings by Harshita Kumrawat, hand-painted in India.</span>
-        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
+        <div class="social"><a class="social-btn" href="https://www.instagram.com/harshitak_art/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="social-btn" data-contact="whatsapp" href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a><a class="social-btn" data-contact="email" href="#" hidden>Email</a></div></div>
       <div class="col"><strong>Shop</strong><a href="category.html?c=originals">Originals</a><a href="category.html?c=collections">Collections</a><a href="category.html?c=stationery">Art Stationery</a><a href="category.html?c=prints">Art Prints</a><a href="category.html?c=magnets">Magnets &amp; Frames</a><a href="category.html?c=totes">Tote Bags</a></div>
-      <div class="col"><strong>Your order</strong><a href="cart.html">Cart</a><a href="wishlist.html">Wishlist</a><a href="checkout.html">Checkout</a></div>
-      <div class="col"><strong>Shipping &amp; returns</strong><span class="small">Every order is packed carefully by hand before it ships.</span><span class="small">Each original is one of a kind. If anything arrives damaged, message me with a photo and I'll help sort it out.</span></div>
+      <div class="col"><strong>Help</strong><a href="contact.html">Custom paintings &amp; contact</a><a href="shipping-returns.html">Shipping &amp; returns</a><a href="faq.html">Questions &amp; answers</a><a href="cart.html">Your cart</a><a href="wishlist.html">Your wishlist</a></div>
+      <div class="col"><strong>How buying works</strong><span class="small">Place your order here and send it to me on WhatsApp or Instagram. I confirm it, you pay by UPI, and I pack your piece carefully by hand.</span><span class="small">No payment is taken on this website.</span></div>
     </div>
-    <div class="bottom">© 2026 H Art Store. All rights reserved.</div>
+    <div class="bottom"><span>© <span data-year>2026</span> H Art Store. All rights reserved.</span><span class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span></div>
   </div>
 </footer>
+<!-- /@footer -->
 
+<!-- @scripts -->
+<script src="js/integrations.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/catalog.js"></script>
-<script>
-HART.ready(function () {
-  var E = HART.esc, C = HART.categories;
-
-  // ---- Hero slides: one per category ----
-  var SL = {
-    originals:   { title: 'One painting. Only one of it. Soon, yours.', text: 'Hand-painted originals in every size, from A4 to statement wall paintings.', pics: ['garden_chai_wala', 'summers_calling', 'soulmates'] },
-    collections: { title: 'Paintings that belong together.', text: 'The Sunset Series: skies and seas at the end of the day. Collect one, or the whole set.', pics: ['@collections', 'sunset_golden_sea', 'sunset_heron_at_sunset'] },
-    stationery:  { title: 'Art you can use every day.', text: 'Calendars now, with notebooks, journals and bookmarks on the way.', pics: ['@stationery', 'pausha', 'chaitra'] },
-    prints:      { title: 'Your favourite paintings, for every wall.', text: 'Quality art prints are coming soon.', pics: ['@prints', 'golden_sunset', 'the_old_tree'] },
-    magnets:     { title: 'Little pieces of art, everywhere.', text: 'Wall magnets, fridge magnets and vintage frames are coming soon.', pics: ['@magnets', 'boat_journey', 'soulmates'] },
-    totes:       { title: 'Art you can carry.', text: 'Hand-painted and hand-embroidered tote bags are coming soon.', pics: ['@totes', 'sunflower_field', 'garden_chai_wala'] }
-  };
-  function pic(k) {
-    if (k.charAt(0) === '@') { var c = C.filter(function (x) { return x.id === k.slice(1); })[0]; return c.image; }
-    var p = HART.find(k); return p ? p.image : '';
-  }
-  var hero = document.getElementById('hero'), dots = document.getElementById('dots'), cur = 0, timer;
-  function render(i) {
-    var c = C[i], s = SL[c.id];
-    hero.innerHTML = '<div class="shop-hero-text fade"><p class="intro">' + E(c.name) + ' —</p><h1>' + E(s.title) + '</h1><p>' + E(s.text) + '</p>' +
-      '<div class="btn-row"><a class="btn" href="category.html?c=' + c.id + '">Shop ' + E(c.name) + '</a><a class="btn btn-outline" href="#rows">Browse everything</a></div></div>' +
-      '<div class="polaroids fade" aria-hidden="true">' + s.pics.map(function (k, j) { return '<div class="polaroid p' + (j + 1) + '"><img src="' + HART.img(pic(k), 500) + '" alt=""></div>'; }).join('') + '</div>';
-    Array.prototype.forEach.call(dots.children, function (d, j) { if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
-    cur = i;
-  }
-  C.forEach(function (c, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show ' + c.name); b.innerHTML = '<span></span>';
-    b.addEventListener('click', function () { render(i); restart(); }); dots.appendChild(b);
-  });
-  function restart() { clearInterval(timer); timer = setInterval(function () { render((cur + 1) % C.length); }, 5000); }
-  render(0); restart();
-
-  // ---- Jump bar ----
-  document.getElementById('jump').innerHTML = C.map(function (c) { return '<a href="#' + c.id + '">' + E(c.name) + '</a>'; }).join('');
-
-  // ---- Rows ----
-  function cards(c, filter) {
-    var items = filter ? c.items.filter(function (p) { return p.sub === filter; }) : c.items;
-    var html = items.map(function (p) {
-      var name = p.link ? '<a href="' + p.link + '">' + E(p.name) + '</a>' : '<span style="font-family: var(--serif); font-size: 19px">' + E(p.name) + '</span>';
-      var img = '<img src="' + HART.img(p.image, 460) + '" alt="' + E(p.name) + '" loading="lazy">';
-      return '<article class="card" style="position: relative">' + HART.soldTag(p) + (p.link ? '<a href="' + p.link + '" tabindex="-1" aria-hidden="true">' + img + '</a>' : img) +
-        '<span class="sub">' + E(p.sub) + '</span><div class="line">' + name + '<span>' + HART.rupees(p.price) + '</span></div>' +
-        HART.buyBtn(p, 'add') + '</article>';
-    }).join('');
-    var soon = filter ? (c.soon.indexOf(filter) > -1 ? [filter] : []) : c.soon;
-    html += soon.map(function (n) {
-      return '<div class="card soon"><strong>' + E(n) + '</strong><p>Coming soon</p></div>';
-    }).join('');
-    return html;
-  }
-  function viewAll(c) {
-    if (!c.items.length) return '';
-    return '<a class="card view-all" href="category.html?c=' + c.id + '"><strong>View all</strong><span>' + c.items.length + ' ' + E(c.name.toLowerCase()) + '</span><span aria-hidden="true" class="arrow">→</span></a>';
-  }
-  var rows = document.getElementById('rows');
-  rows.innerHTML = C.map(function (c, i) {
-    var subs = c.subs.length > 1 ? '<div class="subs" role="group" aria-label="Filter ' + E(c.name) + '"><button type="button" aria-pressed="true" data-cat="' + i + '" data-sub="">All</button>' +
-      c.subs.map(function (s) { return '<button type="button" aria-pressed="false" data-cat="' + i + '" data-sub="' + E(s) + '">' + E(s) + '</button>'; }).join('') + '</div>' : '';
-    return '<section id="' + c.id + '" class="' + (i % 2 ? 'band ' : '') + 'section" style="scroll-margin-top: 140px; padding: 48px 0">' +
-      '<div class="wrap"><div class="row-head"><div class="who"><img src="' + HART.img(c.image, 160) + '" alt=""><div><h2>' + E(c.name) + '</h2><p>' + E(c.desc) + '</p></div></div><a class="btn" href="category.html?c=' + c.id + '">View all ' + E(c.name) + ' →</a></div>' +
-      subs + '<div class="strip" id="strip-' + i + '">' + cards(c) + viewAll(c) + '</div></div></section>';
-  }).join('');
-  rows.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-cat]'); if (!b) return;
-    var i = +b.getAttribute('data-cat'), sub = b.getAttribute('data-sub');
-    b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    var strip = document.getElementById('strip-' + i); strip.innerHTML = cards(C[i], sub || null) + viewAll(C[i]); strip.scrollLeft = 0;
-  });
-});
-</script>
+<!-- /@scripts -->
+<script src="js/pages/shop.js"></script>
 </body>
 </html>
