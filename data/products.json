@@ -523,9 +523,9 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-nurture-your-soul-white.jpg",
-      "images/products/stationery/notebook-nurture-your-soul-pair.jpg",
-      "images/products/stationery/notebook-nurture-your-soul-inside-white.jpg"
+      "images/products/stationery/notebook-nurture-your-soul-table.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-pair-table.jpg",
+      "images/products/stationery/notebook-nurture-your-soul-inside-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -573,8 +573,8 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-breathe-white.jpg",
-      "images/products/stationery/notebook-breathe-pair.jpg"
+      "images/products/stationery/notebook-breathe-table.jpg",
+      "images/products/stationery/notebook-breathe-pair-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -622,8 +622,8 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-joy-white.jpg",
-      "images/products/stationery/notebook-joy-pair.jpg"
+      "images/products/stationery/notebook-joy-table.jpg",
+      "images/products/stationery/notebook-joy-pair-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -671,8 +671,8 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-peace-white.jpg",
-      "images/products/stationery/notebook-peace-pair.jpg"
+      "images/products/stationery/notebook-peace-table.jpg",
+      "images/products/stationery/notebook-peace-pair-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -720,8 +720,8 @@
     "medium": "",
     "size": "A5",
     "photos": [
-      "images/products/stationery/notebook-explore-white.jpg",
-      "images/products/stationery/notebook-explore-pair.jpg"
+      "images/products/stationery/notebook-explore-table.jpg",
+      "images/products/stationery/notebook-explore-pair-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -769,9 +769,9 @@
     "medium": "",
     "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-sunset-garden-white.jpg",
-      "images/products/stationery/notepad-sunset-garden-pair.jpg",
-      "images/products/stationery/notepad-sunset-garden-inside-white.jpg"
+      "images/products/stationery/notepad-sunset-garden-table.jpg",
+      "images/products/stationery/notepad-sunset-garden-pair-table.jpg",
+      "images/products/stationery/notepad-sunset-garden-inside-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -815,8 +815,8 @@
     "medium": "",
     "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-daisy-meadow-white.jpg",
-      "images/products/stationery/notepad-daisy-meadow-pair.jpg"
+      "images/products/stationery/notepad-daisy-meadow-table.jpg",
+      "images/products/stationery/notepad-daisy-meadow-pair-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
@@ -860,8 +860,8 @@
     "medium": "",
     "size": "A6",
     "photos": [
-      "images/products/stationery/notepad-lupine-lake-white.jpg",
-      "images/products/stationery/notepad-lupine-lake-pair.jpg"
+      "images/products/stationery/notepad-lupine-lake-table.jpg",
+      "images/products/stationery/notepad-lupine-lake-pair-table.jpg"
     ],
     "sold": false,
     "coming_soon": false,
