@@ -193,6 +193,41 @@
 .h-bm:nth-child(3) { transform: rotate(-2deg); }
 .h-bm img { display: block; height: 100%; width: auto; }
 
+/* Two framed A4 paintings on the wall above the bookshelf */
+.hs-frames {
+  left: 58.5%;
+  top: 31%;
+  width: 17.5%;
+  height: 20%;
+}
+.h-frame-pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+}
+.h-a4-frame {
+  display: block;
+  height: 100%;
+  aspect-ratio: 0.72;
+  padding: 3.5%;
+  box-sizing: border-box;
+  border: 2.5px solid var(--brand-ink);
+  box-shadow: 3px 4px 0 rgba(62, 50, 38, 0.15);
+}
+.h-a4-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  box-sizing: border-box;
+  background: #FFFDF8;
+  border: 1px solid var(--brand-ink);
+}
+.h-a4-dark { background: #4A3A2C; margin-top: 4%; height: 92%; }
+.h-a4-light { background: #F3E9D8; }
+
 /* 4. Desk Calendar on Table */
 .hs-calendar {
   left: 13.5%;
